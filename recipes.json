@@ -790,5 +790,36 @@
       { "name": "sesame oil", "amount": "1 tsp", "category": "Pantry" }
     ],
     "instructions": "1. Quick-pickle the cabbage: toss the cabbage with the rice vinegar, sugar and salt. Scrunch with your hands for a minute, then leave to sit for about 20 minutes while you cook everything else — it softens and turns bright pink-ish as it pickles.\n\n2. Cook the rice: rinse the rice until the water runs clear, then cook according to the packet instructions, about 20 minutes. Once cooked, stir through the rice vinegar and cover to keep warm.\n\n3. Prep the aubergine: cut into thick chunks or half-moons, about 2-3cm — big enough to stay meaty, small enough to cook through.\n\n4. Make the teriyaki sauce: mix the soy sauce, mirin, sake, brown sugar, garlic and ginger in a small bowl or jug. Set aside.\n\n5. Fry the aubergine: heat the oil in a large frying pan or wok over medium-high heat. Add the aubergine in a single layer, batching if needed, and fry for about 10 minutes, turning occasionally, until deeply golden and soft all the way through.\n\n6. Glaze it: pour the teriyaki sauce over the aubergine and let it bubble up. Mix the cornflour with 2 tbsp cold water to make a slurry, then stir into the pan. Toss for 1-2 minutes until it thickens into a sticky, glossy coating.\n\n7. Assemble the bowl: spoon the warm rice into bowls. Top with the glazed aubergine, pickled cabbage, and a few slices of pickled ginger. Scatter over the spring onions and sesame seeds, then finish with a drizzle of sesame oil."
+  },
+  {
+    "id": "46",
+    "name": "Simple Green Thai Curry",
+    "category": "Vegan",
+    "servings": 4,
+    "source": null,
+    "notes": "A from-scratch green curry with a quick blender paste — no shop-bought paste needed. Soy sauce stands in for fish sauce to keep it veggie. Use ginger instead of galangal to keep the shopping simple; if you can find galangal, swap it in. Heat comes from the green chillies, so add more or fewer to taste. Any leftover paste keeps in the fridge for a week or freezes well.",
+    "ingredients": [
+      { "name": "green chillies", "amount": "4, roughly chopped (deseed for milder)", "category": "Veg" },
+      { "name": "lemongrass", "amount": "2 stalks, tough outer layers removed, chopped", "category": "Veg" },
+      { "name": "shallots", "amount": "2, roughly chopped (or 1 small onion)", "category": "Veg" },
+      { "name": "garlic", "amount": "4 cloves", "category": "Veg" },
+      { "name": "fresh ginger", "amount": "thumb-sized piece, peeled and chopped", "category": "Veg" },
+      { "name": "fresh coriander", "amount": "1 large bunch, stalks and leaves separated", "category": "Veg" },
+      { "name": "limes", "amount": "2, zest and juice", "category": "Veg" },
+      { "name": "ground cumin", "amount": "1 tsp", "category": "Pantry" },
+      { "name": "ground coriander", "amount": "1 tsp", "category": "Pantry" },
+      { "name": "soy sauce", "amount": "2 tbsp, plus extra to taste", "category": "Pantry" },
+      { "name": "neutral oil (vegetable or rapeseed)", "amount": "2 tbsp", "category": "Pantry" },
+      { "name": "firm tofu", "amount": "280g block, drained and cut into cubes", "category": "Pantry" },
+      { "name": "coconut milk", "amount": "2 x 400ml tins", "category": "Pantry" },
+      { "name": "vegetable stock", "amount": "150ml", "category": "Pantry" },
+      { "name": "brown sugar", "amount": "1 tsp", "category": "Pantry" },
+      { "name": "green beans", "amount": "200g, trimmed and halved", "category": "Veg" },
+      { "name": "courgette", "amount": "1, halved and sliced", "category": "Veg" },
+      { "name": "red pepper", "amount": "1, sliced", "category": "Veg" },
+      { "name": "Thai basil (or regular basil)", "amount": "small handful", "category": "Veg" },
+      { "name": "jasmine rice", "amount": "300g", "category": "Pantry" }
+    ],
+    "instructions": "1. Make the paste: put the green chillies, lemongrass, shallots, garlic, ginger, coriander stalks (save the leaves for later), lime zest, ground cumin, ground coriander, 1 tbsp of the soy sauce and 1 tbsp of the oil in a blender or food processor. Add a splash of water and blitz to a smooth-ish green paste, scraping down the sides as needed.\n\n2. Cook the rice: rinse the jasmine rice until the water runs clear, then cook according to the packet instructions, about 12-15 minutes. Keep covered and warm.\n\n3. Brown the tofu: heat the remaining 1 tbsp oil in a large pan or wok over medium-high heat. Add the tofu and fry for 6-8 minutes, turning, until golden on most sides. Lift out onto a plate.\n\n4. Fry the paste: turn the heat down to medium and add the curry paste to the same pan. Fry, stirring, for 2-3 minutes until it smells fragrant and loses its raw edge.\n\n5. Simmer the sauce: pour in the coconut milk and vegetable stock, add the remaining 1 tbsp soy sauce and the sugar, and bring to a gentle simmer.\n\n6. Add the veg: add the green beans and red pepper and simmer for 4 minutes, then add the courgette and tofu and simmer for another 4-5 minutes until the veg is just tender but still bright.\n\n7. Season and serve: take off the heat and stir in the juice of 1 lime and most of the basil and coriander leaves. Taste and add more soy sauce for saltiness or more lime for sharpness. Spoon over the rice, scatter over the remaining herbs and serve with lime wedges from the second lime."
   }
 ]
