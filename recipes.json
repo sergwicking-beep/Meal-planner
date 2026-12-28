@@ -897,5 +897,30 @@
       { "name": "limes", "amount": "2, plus extra wedges to serve", "category": "Veg" }
     ],
     "instructions": "1. Heat the oven to 200°C/180°C fan/gas 6 and bring a large pan of salted water to the boil.\n\n2. Put the squash and red pepper in a roasting tray with the cumin, ground coriander, oregano, cinnamon and as many chilli flakes as you like. Season well, drizzle with olive oil and roast for 25-30 minutes, until the squash is cooked and the pepper is tender. Leave to cool a little.\n\n3. Meanwhile, boil the sweetcorn cobs for 8-10 minutes, until tender, then set aside to cool.\n\n4. For the dressing, blend the avocado, soured cream, 20g coriander, 2 tbsp olive oil, the juice of 1 lime and a good pinch of salt until smooth. Blend in water a little at a time until pourable. Taste and add more salt and lime juice as needed — it should be bold and sharp.\n\n5. Slice the kernels off the cobs and gently fold them into the squash tray with the black beans. Tip into a wide serving bowl, drizzle over the dressing and finish with chopped coriander and lime wedges."
+  },
+  {
+    "id": "52",
+    "name": "Brothy Rice Bowl with Tofu",
+    "category": "Vegetarian",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 72 },
+    "notes": "Veggie version of the book's chicken recipe, using its suggested tofu swap. Use oil instead of ghee to make it vegan. Any quick-cooking, thinly sliced veg works too: asparagus, courgette ribbons, spring greens, carrots, purple sprouting broccoli or green beans.",
+    "ingredients": [
+      { "name": "mixed mushrooms", "amount": "250g, roughly torn", "category": "Veg" },
+      { "name": "fresh turmeric", "amount": "1½ tbsp, freshly grated (or 1½ tsp ground)", "category": "Veg" },
+      { "name": "root ginger", "amount": "1 tbsp, freshly grated", "category": "Veg" },
+      { "name": "vegetable stock", "amount": "1.2 litres", "category": "Pantry" },
+      { "name": "tamari or soy sauce", "amount": "3 tbsp (use less if the stock is salty)", "category": "Pantry" },
+      { "name": "red chilli", "amount": "1, finely sliced", "category": "Veg" },
+      { "name": "lemongrass", "amount": "2 stalks", "category": "Veg" },
+      { "name": "firm tofu", "amount": "250g, diced", "category": "Pantry" },
+      { "name": "cabbage or kale", "amount": "2 handfuls, finely shredded", "category": "Veg" },
+      { "name": "brown basmati rice", "amount": "120g dry weight (300g cooked)", "category": "Pantry" },
+      { "name": "limes", "amount": "2, halved", "category": "Veg" },
+      { "name": "fresh coriander", "amount": "handful, chopped (or a little fresh mint)", "category": "Veg" },
+      { "name": "ghee or oil", "amount": "1 tbsp", "category": "Pantry" },
+      { "name": "salt", "amount": "to taste", "category": "Pantry" }
+    ],
+    "instructions": "1. Cook the rice following the packet instructions, unless you're using ready-cooked, and keep warm.\n\n2. Heat the ghee or oil in a large saucepan. Fry the mushrooms for a couple of minutes, until wilting and picking up some colour.\n\n3. Turn the heat down low, add the turmeric and ginger and stir constantly for about 30 seconds, until fragrant. Take care not to let them burn.\n\n4. Add the stock, tamari or soy sauce, chilli and tofu. As it comes up to a simmer, bash the root ends of the lemongrass to split them open, then add to the pan. Simmer gently for about 20 minutes to let the flavours come together.\n\n5. Add the cabbage or kale and simmer for 5 more minutes, until tender. Lift out the lemongrass, then taste and add salt if needed.\n\n6. Divide the hot rice between deep bowls and ladle over plenty of broth. Serve with the herbs and lime halves for squeezing."
   }
 ]
