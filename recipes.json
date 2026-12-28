@@ -952,7 +952,7 @@
     "name": "Five-a-Day Fried Rice with Tofu",
     "category": "Vegan",
     "servings": 4,
-    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": null },
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 66 },
     "notes": "Tofu added for extra protein, as the book suggests. Chop the veg finely so it cooks fast. The rice can be cooked up to a day ahead and kept in the fridge, or use ready-cooked rice to save time.",
     "ingredients": [
       { "name": "firm tofu", "amount": "280g block, drained and cut into small cubes", "category": "Pantry" },
