@@ -836,5 +836,61 @@
       { "name": "sea salt", "amount": "pinch", "category": "Pantry" }
     ],
     "instructions": "1. Heat the oven to 200°C (180°C fan). Scrub the potatoes, dry them well and prick all over with a fork.\n\n2. Rub the potatoes with the olive oil and salt, then bake directly on the oven shelf for 1 hour to 1 hour 15 minutes, until the skins are crisp and the middles feel soft when pierced with a knife.\n\n3. When the potatoes are nearly done, warm the baked beans in a small pan over a medium heat for 4-5 minutes, stirring now and then, until piping hot.\n\n4. Cut a deep cross in each potato, squeeze to open and fluff up the insides with a fork. Spoon over the beans and serve with the rocket on top or on the side."
+  },
+  {
+    "id": "48",
+    "name": "Sticky Orange Tofu Poke Bowl",
+    "category": "Vegan",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 97 },
+    "notes": "Swap in any fresh, seasonal raw veg you like. For a shortcut, use 2 x 250g pouches of cooked sushi rice.",
+    "ingredients": [
+      { "name": "sushi rice", "amount": "300g, rinsed", "category": "Pantry" },
+      { "name": "firm tofu", "amount": "400g, cut into 2cm cubes", "category": "Pantry" },
+      { "name": "cornflour", "amount": "3½ tbsp", "category": "Pantry" },
+      { "name": "orange", "amount": "1, zest and juice", "category": "Veg" },
+      { "name": "soy or tamari sauce", "amount": "3 tbsp", "category": "Pantry" },
+      { "name": "sriracha sauce", "amount": "1 tbsp, or to taste", "category": "Pantry" },
+      { "name": "root ginger", "amount": "1 tsp, finely grated", "category": "Veg" },
+      { "name": "sesame seeds", "amount": "2 tbsp", "category": "Pantry" },
+      { "name": "olive oil", "amount": "3 tbsp", "category": "Pantry" },
+      { "name": "salt and black pepper", "amount": "to taste", "category": "Pantry" },
+      { "name": "avocados", "amount": "2, destoned and sliced", "category": "Veg" },
+      { "name": "carrots", "amount": "2-3, grated", "category": "Veg" },
+      { "name": "radishes", "amount": "100g, thinly sliced", "category": "Veg" },
+      { "name": "red cabbage or kale", "amount": "a couple of handfuls, finely shredded", "category": "Veg" },
+      { "name": "sprouted seeds", "amount": "handful", "category": "Veg" },
+      { "name": "fresh coriander", "amount": "handful, chopped", "category": "Veg" },
+      { "name": "lime", "amount": "1", "category": "Veg" }
+    ],
+    "instructions": "1. Heat the oven to 200°C/180°C fan/gas 6.\n\n2. Cook the sushi rice following the packet instructions, then let it cool a little. If you're making the bowls ahead to eat cold, rinse the rice under cold water straight away, drain and keep in the fridge.\n\n3. Gently toss the tofu with 3 tbsp of the cornflour, 2 tbsp of the olive oil and a pinch of salt. Spread out on a baking tray and bake for 20 minutes, until golden and beginning to crisp.\n\n4. For the sauce, whisk the orange zest and juice with the soy or tamari, sriracha, ginger, 1 tbsp olive oil and the last ½ tbsp of cornflour.\n\n5. Tip the baked tofu into a frying pan with the sauce. Stir gently over a medium heat for a short while, until the sauce is thick and clings to the tofu. Take off the heat and stir in the sesame seeds.\n\n6. Share the rice between 4 bowls and top with the raw veg and sticky tofu. Finish with the coriander and a squeeze of lime."
+  },
+  {
+    "id": "49",
+    "name": "Cauliflower Tagine with Harissa Apricots",
+    "category": "Vegan",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 112 },
+    "notes": "Only the salted skin of preserved lemons is used, not the flesh or juice — it has a distinctive bitter, sour and salty taste that's worth seeking out.",
+    "ingredients": [
+      { "name": "cauliflower", "amount": "1", "category": "Veg" },
+      { "name": "chickpeas", "amount": "1 x 400g tin, drained and liquid reserved", "category": "Pantry" },
+      { "name": "ras el hanout", "amount": "2 tbsp", "category": "Pantry" },
+      { "name": "preserved lemons", "amount": "2 small", "category": "Pantry" },
+      { "name": "tomato", "amount": "1 large, roughly chopped", "category": "Veg" },
+      { "name": "green olives", "amount": "100g, sliced", "category": "Pantry" },
+      { "name": "saffron threads", "amount": "pinch", "category": "Pantry" },
+      { "name": "vegetable stock", "amount": "500ml, heated", "category": "Pantry" },
+      { "name": "couscous", "amount": "250g", "category": "Pantry" },
+      { "name": "flaked almonds", "amount": "50g, toasted", "category": "Pantry" },
+      { "name": "fresh coriander", "amount": "small bunch, finely chopped", "category": "Veg" },
+      { "name": "fresh parsley", "amount": "small bunch, finely chopped", "category": "Veg" },
+      { "name": "olive oil", "amount": "5 tbsp", "category": "Pantry" },
+      { "name": "salt and black pepper", "amount": "to taste", "category": "Pantry" },
+      { "name": "dried apricots", "amount": "100g, roughly chopped", "category": "Pantry" },
+      { "name": "cherry tomatoes", "amount": "200g, roughly chopped", "category": "Veg" },
+      { "name": "harissa", "amount": "3 tbsp", "category": "Pantry" }
+    ],
+    "instructions": "1. Boil a kettle of water and heat the oven to 200°C/180°C fan/gas 6.\n\n2. Pull the leaves off the cauliflower, shred them and keep to one side. Split the head into bite-sized florets, then peel the stalk and cut into chunky batons.\n\n3. Put the florets, batons and drained chickpeas (keep the liquid) in a roasting tray with the ras el hanout, 3 tbsp of the olive oil, salt and pepper. Mix until well coated, then roast for 15 minutes, until colouring and starting to soften.\n\n4. Meanwhile, cut open the preserved lemons, discard the soft insides and finely slice the skins.\n\n5. Put the apricots in a bowl, cover with boiling water and leave to plump up for 10 minutes.\n\n6. After its 15 minutes, add the shredded cauliflower leaves, tomato, olives, preserved lemon and saffron to the tray. Pour in the hot stock and chickpea liquid and roast for another 15 minutes.\n\n7. While that cooks, mix the couscous with 1 tbsp olive oil and a good pinch of salt in a heatproof bowl. Pour in enough boiled water to come 2cm above the couscous, cover tightly and leave to stand.\n\n8. Drain the apricots and mix with the cherry tomatoes, harissa and the last 1 tbsp olive oil. Season with a small pinch of salt.\n\n9. Taste the tagine and adjust the seasoning. Fork the almonds and half the herbs through the couscous. Serve with the tagine, scatter over the rest of the herbs and put the harissa apricots on the table for everyone to help themselves."
   }
 ]
