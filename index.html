@@ -674,7 +674,7 @@
     checked: 'mp_checked',
     custom: 'mp_custom',
     cooked: 'mp_cooked',
-    removed: 'mp_removed',
+    removed: 'mp_removed_v2',
   };
 
   let recipes = [];
@@ -684,6 +684,8 @@
   let customItems = load(LS.custom) || [];
   let cookedDays = load(LS.cooked) || [];
   let removedKeys = load(LS.removed) || [];
+  // The old list could hide ingredients cleared in earlier weeks, so start afresh.
+  localStorage.removeItem('mp_removed');
   let swapTargetDay = null;
 
   // Ingredients that are always in stock — omit from shopping list
@@ -1005,6 +1007,10 @@
       if (!key.startsWith('custom__')) delete checkedItems[key];
     });
     save(LS.checked, checkedItems);
+    // A newly picked meal needs its ingredients, even ones cleared from an earlier shop
+    const needed = new Set(recipe.ingredients.map(i => canonicalIngredient(i.name)));
+    removedKeys = removedKeys.filter(key => !needed.has(key));
+    save(LS.removed, removedKeys);
     closeModal();
     renderWeek();
   }
