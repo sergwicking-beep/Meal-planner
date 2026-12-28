@@ -946,5 +946,31 @@
       { "name": "salt and black pepper", "amount": "to taste", "category": "Pantry" }
     ],
     "instructions": "1. Heat the olive oil in a large, deep frying pan that can go under the grill. Add the carrots, celery and courgettes with a pinch of salt and cook gently for 12-15 minutes, stirring now and then, until soft but not coloured.\n\n2. Stir in the passata, borlotti beans, bay leaf and 200ml water. Season well, bring to a simmer and cook for another 15 minutes, until rich and thick.\n\n3. Meanwhile, tear each lasagne sheet into 3 or 4 rough pieces and heat the grill to high.\n\n4. Take the bay leaf out of the sauce, then stir in the pesto and spinach or chard until the leaves wilt. Taste and adjust the seasoning.\n\n5. Roughly mix in the torn pasta. Tear the mozzarella over the top and add a generous grating of parmesan. Grill for about 5 minutes, until bubbling, melted and golden, then serve straight from the pan."
+  },
+  {
+    "id": "54",
+    "name": "Five-a-Day Fried Rice with Tofu",
+    "category": "Vegan",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": null },
+    "notes": "Tofu added for extra protein, as the book suggests. Chop the veg finely so it cooks fast. The rice can be cooked up to a day ahead and kept in the fridge, or use ready-cooked rice to save time.",
+    "ingredients": [
+      { "name": "firm tofu", "amount": "280g block, drained and cut into small cubes", "category": "Pantry" },
+      { "name": "mixed mushrooms", "amount": "100g, roughly torn", "category": "Veg" },
+      { "name": "broccoli", "amount": "100g, cut into small florets and matchsticks", "category": "Veg" },
+      { "name": "carrot", "amount": "1, cut into fine matchsticks", "category": "Veg" },
+      { "name": "pepper", "amount": "1, deseeded and thinly sliced", "category": "Veg" },
+      { "name": "brown basmati rice", "amount": "200g dry weight (400g cooked and cooled)", "category": "Pantry" },
+      { "name": "fresh coriander", "amount": "small bunch, roughly chopped", "category": "Veg" },
+      { "name": "salted peanuts", "amount": "40g, roughly chopped", "category": "Pantry" },
+      { "name": "sesame oil", "amount": "4 tbsp", "category": "Pantry" },
+      { "name": "salt and black pepper", "amount": "to taste", "category": "Pantry" },
+      { "name": "red chilli", "amount": "1, deseeded and finely chopped", "category": "Veg" },
+      { "name": "root ginger", "amount": "20g, finely grated", "category": "Veg" },
+      { "name": "lime", "amount": "1, juice", "category": "Veg" },
+      { "name": "soy sauce", "amount": "2 tbsp", "category": "Pantry" },
+      { "name": "smooth peanut butter", "amount": "3 tbsp", "category": "Pantry" }
+    ],
+    "instructions": "1. Cook the rice ahead of time following the packet instructions, then cool it straight away under cold running water and drain well. Keep in the fridge until needed.\n\n2. Make the peanut dressing: whisk the chilli, ginger, lime juice, soy sauce, peanut butter and 1 tbsp of the sesame oil in a jug, or whizz in a food processor.\n\n3. Heat 1 tbsp of the sesame oil in a large frying pan or wok over a medium-high heat. Pat the tofu dry and fry for 6-8 minutes, turning, until golden. Lift out onto a plate.\n\n4. Turn the heat up to high and add the remaining 2 tbsp sesame oil. When hot, add the mushrooms, broccoli, carrot and pepper and stir-fry for 3-4 minutes, until tender.\n\n5. Add the rice and cook for 2-3 minutes, until piping hot all the way through. Return the tofu to the pan, drizzle in the dressing and stir for about 30 seconds to warm through. Season to taste.\n\n6. Serve straight away, topped with the coriander and peanuts."
   }
 ]
