@@ -846,5 +846,56 @@
       { "name": "harissa", "amount": "3 tbsp", "category": "Pantry" }
     ],
     "instructions": "1. Boil a kettle of water and heat the oven to 200°C/180°C fan/gas 6.\n\n2. Pull the leaves off the cauliflower, shred them and keep to one side. Split the head into bite-sized florets, then peel the stalk and cut into chunky batons.\n\n3. Put the florets, batons and drained chickpeas (keep the liquid) in a roasting tray with the ras el hanout, 3 tbsp of the olive oil, salt and pepper. Mix until well coated, then roast for 15 minutes, until colouring and starting to soften.\n\n4. Meanwhile, cut open the preserved lemons, discard the soft insides and finely slice the skins.\n\n5. Put the apricots in a bowl, cover with boiling water and leave to plump up for 10 minutes.\n\n6. After its 15 minutes, add the shredded cauliflower leaves, tomato, olives, preserved lemon and saffron to the tray. Pour in the hot stock and chickpea liquid and roast for another 15 minutes.\n\n7. While that cooks, mix the couscous with 1 tbsp olive oil and a good pinch of salt in a heatproof bowl. Pour in enough boiled water to come 2cm above the couscous, cover tightly and leave to stand.\n\n8. Drain the apricots and mix with the cherry tomatoes, harissa and the last 1 tbsp olive oil. Season with a small pinch of salt.\n\n9. Taste the tagine and adjust the seasoning. Fork the almonds and half the herbs through the couscous. Serve with the tagine, scatter over the rest of the herbs and put the harissa apricots on the table for everyone to help themselves."
+  },
+  {
+    "id": "50",
+    "name": "Spring Veg Gyoza Salad",
+    "category": "Vegetarian",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 91 },
+    "notes": "Peas work in place of the broad beans, and French beans in place of the asparagus. Watercress or mixed salad leaves can replace the pak choi — ideally something with a mustardy kick.",
+    "ingredients": [
+      { "name": "asparagus", "amount": "300g, trimmed", "category": "Veg" },
+      { "name": "podded broad beans", "amount": "100g", "category": "Veg" },
+      { "name": "frozen gyoza dumplings", "amount": "20", "category": "Pantry" },
+      { "name": "courgette", "amount": "1, sliced into long ribbons with a peeler", "category": "Veg" },
+      { "name": "radishes", "amount": "1 bunch, cut into wedges and slices", "category": "Veg" },
+      { "name": "baby pak choi", "amount": "150g, roughly shredded", "category": "Veg" },
+      { "name": "toasted sesame seeds", "amount": "2 tbsp", "category": "Pantry" },
+      { "name": "salted peanuts", "amount": "60g, roughly chopped", "category": "Pantry" },
+      { "name": "sesame oil", "amount": "3½ tbsp", "category": "Pantry" },
+      { "name": "rice vinegar", "amount": "1½ tbsp", "category": "Pantry" },
+      { "name": "tamari or soy sauce", "amount": "1½ tbsp", "category": "Pantry" },
+      { "name": "crispy chilli oil", "amount": "1 tbsp", "category": "Pantry" },
+      { "name": "root ginger", "amount": "1 tsp, freshly grated", "category": "Veg" },
+      { "name": "sweet white miso", "amount": "1½ tbsp", "category": "Pantry" }
+    ],
+    "instructions": "1. Bring a pan of salted water to the boil. Cook the asparagus for about 3 minutes, until just done, then lift out with a slotted spoon and cool straight away in cold water. Drain well and cut into 3cm pieces.\n\n2. Cook the broad beans in the same boiling water for 2-3 minutes, until just tender. Lift out, cool in cold water, then pinch off the skins.\n\n3. Make the dressing in a large mixing bowl: mix the rice vinegar, tamari or soy, chilli oil, ginger, miso and 1½ tbsp of the sesame oil, breaking up any lumps of miso.\n\n4. Heat the remaining 2 tbsp sesame oil in a large frying pan over a medium heat. Fry the gyoza for 5 minutes, until the bottoms start to colour. Add 4 tbsp water, cover with a lid and cook for another 5 minutes, until the water has gone and the gyoza are cooked through and crisping underneath again.\n\n5. Add the asparagus, broad beans, courgette, radishes and pak choi to the dressing with the sesame seeds and mix well. Gently fold in the gyoza and serve scattered with the peanuts."
+  },
+  {
+    "id": "51",
+    "name": "Mexican Squash & Bean Salad",
+    "category": "Vegetarian",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 92 },
+    "notes": "Also makes a great burrito or fajita filling with some cheese and rice.",
+    "ingredients": [
+      { "name": "squash (butternut, crown prince or kabocha)", "amount": "800g peeled, cut into 2cm chunks", "category": "Veg" },
+      { "name": "red pepper", "amount": "1 large, deseeded and sliced", "category": "Veg" },
+      { "name": "ground cumin", "amount": "2 tsp", "category": "Pantry" },
+      { "name": "ground coriander", "amount": "1 tsp", "category": "Pantry" },
+      { "name": "dried oregano", "amount": "1 tsp", "category": "Pantry" },
+      { "name": "ground cinnamon", "amount": "½ tsp", "category": "Pantry" },
+      { "name": "chilli flakes", "amount": "to taste", "category": "Pantry" },
+      { "name": "sweetcorn cobs", "amount": "2, husks removed", "category": "Veg" },
+      { "name": "black beans", "amount": "1 x 400g tin, drained", "category": "Pantry" },
+      { "name": "olive oil", "amount": "2 tbsp, plus extra for roasting", "category": "Pantry" },
+      { "name": "salt and black pepper", "amount": "to taste", "category": "Pantry" },
+      { "name": "avocado", "amount": "1 very ripe, destoned and roughly chopped", "category": "Veg" },
+      { "name": "soured cream", "amount": "4 tbsp", "category": "Dairy" },
+      { "name": "fresh coriander", "amount": "20g, roughly chopped, plus a handful to finish", "category": "Veg" },
+      { "name": "limes", "amount": "2, plus extra wedges to serve", "category": "Veg" }
+    ],
+    "instructions": "1. Heat the oven to 200°C/180°C fan/gas 6 and bring a large pan of salted water to the boil.\n\n2. Put the squash and red pepper in a roasting tray with the cumin, ground coriander, oregano, cinnamon and as many chilli flakes as you like. Season well, drizzle with olive oil and roast for 25-30 minutes, until the squash is cooked and the pepper is tender. Leave to cool a little.\n\n3. Meanwhile, boil the sweetcorn cobs for 8-10 minutes, until tender, then set aside to cool.\n\n4. For the dressing, blend the avocado, soured cream, 20g coriander, 2 tbsp olive oil, the juice of 1 lime and a good pinch of salt until smooth. Blend in water a little at a time until pourable. Taste and add more salt and lime juice as needed — it should be bold and sharp.\n\n5. Slice the kernels off the cobs and gently fold them into the squash tray with the black beans. Tip into a wide serving bowl, drizzle over the dressing and finish with chopped coriander and lime wedges."
   }
 ]
