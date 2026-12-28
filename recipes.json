@@ -922,5 +922,29 @@
       { "name": "salt", "amount": "to taste", "category": "Pantry" }
     ],
     "instructions": "1. Cook the rice following the packet instructions, unless you're using ready-cooked, and keep warm.\n\n2. Heat the ghee or oil in a large saucepan. Fry the mushrooms for a couple of minutes, until wilting and picking up some colour.\n\n3. Turn the heat down low, add the turmeric and ginger and stir constantly for about 30 seconds, until fragrant. Take care not to let them burn.\n\n4. Add the stock, tamari or soy sauce, chilli and tofu. As it comes up to a simmer, bash the root ends of the lemongrass to split them open, then add to the pan. Simmer gently for about 20 minutes to let the flavours come together.\n\n5. Add the cabbage or kale and simmer for 5 more minutes, until tender. Lift out the lemongrass, then taste and add salt if needed.\n\n6. Divide the hot rice between deep bowls and ladle over plenty of broth. Serve with the herbs and lime halves for squeezing."
+  },
+  {
+    "id": "53",
+    "name": "Stracci Veggie Lasagne",
+    "category": "Vegetarian",
+    "servings": 4,
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 68 },
+    "notes": "A no-layering lasagne with no béchamel to make — stracci are just raggedy torn pieces of pasta. Pasta shapes work too, for something more like a pasta bake. Add a handful of sliced mushrooms to the veg if you like, or use any tinned beans in place of borlotti.",
+    "ingredients": [
+      { "name": "carrots", "amount": "2, diced", "category": "Veg" },
+      { "name": "celery", "amount": "2 stalks, diced", "category": "Veg" },
+      { "name": "courgettes", "amount": "2, cut into 2cm pieces", "category": "Veg" },
+      { "name": "passata", "amount": "800g", "category": "Pantry" },
+      { "name": "borlotti beans", "amount": "1 x 400g tin, drained", "category": "Pantry" },
+      { "name": "bay leaf", "amount": "1", "category": "Pantry" },
+      { "name": "fresh lasagne sheets", "amount": "300g", "category": "Pantry" },
+      { "name": "pesto", "amount": "3 tbsp", "category": "Pantry" },
+      { "name": "spinach or chard", "amount": "100g", "category": "Veg" },
+      { "name": "mozzarella", "amount": "250g (check it's suitable for vegetarians)", "category": "Dairy" },
+      { "name": "parmesan or veggie alternative", "amount": "generous grating", "category": "Dairy" },
+      { "name": "olive oil", "amount": "2 tbsp", "category": "Pantry" },
+      { "name": "salt and black pepper", "amount": "to taste", "category": "Pantry" }
+    ],
+    "instructions": "1. Heat the olive oil in a large, deep frying pan that can go under the grill. Add the carrots, celery and courgettes with a pinch of salt and cook gently for 12-15 minutes, stirring now and then, until soft but not coloured.\n\n2. Stir in the passata, borlotti beans, bay leaf and 200ml water. Season well, bring to a simmer and cook for another 15 minutes, until rich and thick.\n\n3. Meanwhile, tear each lasagne sheet into 3 or 4 rough pieces and heat the grill to high.\n\n4. Take the bay leaf out of the sauce, then stir in the pesto and spinach or chard until the leaves wilt. Taste and adjust the seasoning.\n\n5. Roughly mix in the torn pasta. Tear the mozzarella over the top and add a generous grating of parmesan. Grill for about 5 minutes, until bubbling, melted and golden, then serve straight from the pan."
   }
 ]
