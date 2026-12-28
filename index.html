@@ -4,713 +4,224 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dinner Planner</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #f9f7f4;
-      --card: #fff;
-      --border: #e5e0d8;
-      --accent: #c8622a;
-      --accent-hover: #b05524;
-      --text: #2c2a27;
-      --muted: #7a7570;
-      --tag-bg: #f0ebe3;
+      --text: #26221e;
+      --muted: #655f57;
+      --line: #ece8e2;
+      --control: #8d867d;
+      --accent: #a34413;
+      --green: #0f4a33;
+      --green-bg: #e3f1e9;
+      --gutter: 16px;
+      color-scheme: light;
     }
 
+    html { scroll-padding: 130px 0 90px; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      font: 16px/1.4 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
       color: var(--text);
       min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
     }
-
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    header h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      padding: 16px 0;
-      white-space: nowrap;
-    }
-
-    nav { display: flex; gap: 4px; }
-
-    nav button {
-      background: none;
-      border: none;
-      padding: 18px 16px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      color: var(--muted);
-      border-bottom: 3px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-    }
-
-    nav button.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-      font-weight: 600;
-    }
-
-    nav button:hover:not(.active) { color: var(--text); }
-
-    main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
-
-    .tab { display: none; }
-    .tab.active { display: block; }
-
-    /* Recipes tab */
-    .recipes-header {
-      margin-bottom: 24px;
-    }
-
-    .recipes-header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .recipe-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      transition: box-shadow 0.15s;
-    }
-
-    .recipe-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-
-    .recipe-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
-
-    .recipe-card .tag {
-      display: inline-block;
-      background: var(--tag-bg);
-      color: var(--muted);
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 99px;
-    }
-
-    .recipe-card .source {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .recipe-card--this-week {
-      border-color: var(--accent);
-      background: #fdf5f0;
-    }
-
-    .recipe-card--this-week h3 { color: var(--accent); }
-
-    .recipe-card--this-week .this-week-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 2px 7px;
-      border-radius: 99px;
-      margin-bottom: 6px;
-    }
-
-    .recipe-section-label {
-      grid-column: 1 / -1;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      padding-top: 8px;
-    }
-
-    .recipe-section-divider {
-      grid-column: 1 / -1;
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 8px 0;
-    }
-
-    /* Recipe picker on week tab */
-    .recipe-picker {
-      margin-bottom: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-    }
-
-    .recipe-picker-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .recipe-picker-list { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .recipe-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .recipe-pill:hover { border-color: var(--accent); }
-
-    .recipe-pill.selected {
-      background: #fdf5f0;
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .recipe-pill .pill-check { font-size: 0.75rem; }
-
-    /* Week tab */
-    .week-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .week-header p { color: var(--muted); font-size: 0.9rem; }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.5; cursor: default; }
-
-    .btn-ghost {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-    .week-grid { display: flex; flex-direction: column; gap: 8px; }
-
-    .day-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
-    }
-
-    .reorder-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-    .reorder-btn {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      width: 22px;
-      height: 22px;
-      cursor: pointer;
-      font-size: 0.65rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      line-height: 1;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .reorder-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-    .reorder-btn:disabled { opacity: 0.2; cursor: default; }
-
-    .tick-btn {
-      width: 26px; height: 26px;
-      border: 2px solid var(--border);
-      border-radius: 50%;
-      background: none;
-      cursor: pointer;
-      font-size: 0.75rem;
-      color: transparent;
-      flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.15s;
-    }
-    .tick-btn:hover { border-color: #22c55e; color: #ccc; }
-    .tick-btn.ticked { background: #22c55e; border-color: #22c55e; color: #fff; }
-
-    .day-label {
-      width: 88px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-    }
-
-    .day-meal {
-      flex: 1;
-      font-size: 0.95rem;
-    }
-
-    .day-meal .category {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .day-row.cooked .day-meal { opacity: 0.45; text-decoration: line-through; }
-
-    .day-empty {
-      flex: 1;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-
-    .meal-name { font-size: 0.95rem; line-height: 1.3; }
-
-    .meal-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-      flex-wrap: wrap;
-    }
-
-    .meal-actions { display: flex; gap: 10px; margin-left: 2px; }
-
-    .action-link {
-      background: none;
-      border: none;
-      font-size: 0.75rem;
-      color: var(--accent);
-      cursor: pointer;
-      padding: 0;
-      text-decoration: underline;
-      font-weight: 500;
-    }
-
-    .action-link:hover { color: var(--accent-hover); }
-
-    .item-label-left { display: flex; flex-direction: column; gap: 1px; }
-    .item-meals { font-size: 0.72rem; color: var(--muted); font-style: italic; }
-
-    .spinner {
-      display: inline-block;
-      width: 18px; height: 18px;
-      border: 2px solid rgba(255,255,255,0.4);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Shopping list tab */
-    .shop-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .shop-header p { color: var(--muted); font-size: 0.9rem; }
-
-    .shop-category { margin-bottom: 24px; }
-
-    .shop-category h3 {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .shop-items { display: flex; flex-direction: column; gap: 2px; }
-
-    .shop-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .shop-item input[type="checkbox"] {
-      width: 17px; height: 17px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .shop-item label {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .shop-item.checked label { color: var(--muted); text-decoration: line-through; }
-
-    .shop-item .remove-btn {
-      background: none;
-      border: none;
-      color: var(--border);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 0 2px;
-      line-height: 1;
-      flex-shrink: 0;
-      transition: color 0.15s;
-    }
-
-    .shop-item .remove-btn:hover { color: var(--accent); }
-
-    .add-item-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .add-item-form input {
-      flex: 1;
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: var(--card);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .add-item-form input:focus { border-color: var(--accent); }
-    .add-item-form input::placeholder { color: var(--muted); }
-
-    .shop-item .amount { color: var(--muted); font-size: 0.85rem; }
-
-    .shop-done-section {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-      margin-top: 4px;
-      opacity: 0.65;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 64px 24px;
-      color: var(--muted);
-    }
-
-    .empty-state h2 { font-size: 1.2rem; margin-bottom: 8px; }
-    .empty-state p { font-size: 0.9rem; }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.4);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 24px;
-      width: min(480px, 90vw);
-      max-height: 80vh;
-      overflow-y: auto;
-    }
-
-    .modal h2 { font-size: 1.1rem; margin-bottom: 4px; }
-    .modal p { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
-
-    .modal-list { display: flex; flex-direction: column; gap: 6px; }
-
-    .modal-recipe-btn {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 16px;
-      text-align: left;
-      cursor: pointer;
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: border-color 0.15s;
-    }
-
-    .modal-recipe-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .modal-recipe-btn .tag { font-size: 0.75rem; color: var(--muted); }
-
-    .modal-close {
-      float: right;
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: var(--muted);
-      line-height: 1;
-      margin-top: -4px;
-    }
-
-    /* Recipe detail modal */
-    .recipe-detail-ingredients { margin: 16px 0; }
-    .recipe-detail-ingredients li {
-      font-size: 0.88rem;
-      padding: 5px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .recipe-detail-ingredients li span { color: var(--muted); font-size: 0.85rem; }
-    .recipe-detail-instructions {
-      margin-top: 20px;
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--text);
-      white-space: pre-wrap;
-    }
-    .recipe-detail-instructions h4 {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .recipe-card { cursor: pointer; }
-    .recipe-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-color: var(--border); }
-
-    .error-banner {
-      background: #fde8e8;
-      border: 1px solid #f5c0c0;
-      color: #b91c1c;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 0 16px;
-        gap: 0;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      header h1 { padding: 12px 0 0; font-size: 1.1rem; }
-      nav { width: 100%; border-top: 1px solid var(--border); }
-      nav button { padding: 12px 10px; font-size: 0.82rem; }
-
-      main { padding: 16px; }
-
-      .week-header { gap: 10px; }
-      .week-header .btn { width: 100%; }
-
-      .day-row { padding: 10px 12px; gap: 10px; }
-      .day-label { width: 78px; font-size: 0.85rem; }
-
-      .recipe-picker { padding: 12px 14px; }
-      .recipe-pill { font-size: 0.8rem; padding: 4px 10px; }
-
-      .recipe-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 12px;
-      }
-
-      .modal-backdrop { align-items: flex-end; }
-      .modal {
-        width: 100%;
-        border-radius: 16px 16px 0 0;
-        max-height: 85vh;
-        padding: 20px 16px 32px;
-      }
-
-      .add-item-form { gap: 6px; }
-      .add-item-form .btn { padding: 9px 14px; }
-    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    :focus-visible { outline: 3px solid #1f3670; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding-inline: var(--gutter); }
+
+    header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #e4e0da; }
+    header h1 { font-size: 22px; font-weight: 700; padding-top: 14px; }
+    nav { display: flex; gap: 20px; }
+    nav button { min-height: 46px; font-size: 15px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    nav button[aria-current] { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+
+    main { padding-bottom: 150px; }
+    h2 { font-size: 24px; line-height: 1.15; }
+    h3 { font-size: 18px; }
+    .muted { color: var(--muted); font-size: 15px; }
+
+    .field { height: 46px; min-width: 0; padding: 0 14px; border: 1px solid var(--control); border-radius: 10px; background: #fff; font-size: 16px; }
+    select.field { width: 118px; padding: 0 8px; font-size: 15px; }
+    .btn { min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+    .btn.outline { background: #fff; color: var(--accent); }
+    .btn.wide { display: block; width: 100%; min-height: 48px; margin-top: 20px; border-radius: 12px; }
+    .btn.small { flex: none; min-height: 44px; padding: 0 14px; font-size: 15px; }
+    .link { min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent); }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+
+    /* Recipes */
+    .filters { display: flex; gap: 8px; padding-top: 14px; }
+    .filters input { flex: 1; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter) 6px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--control); font-size: 15px; font-weight: 500; }
+    .chips button[aria-pressed=true] { background: var(--text); border-color: var(--text); color: #fff; }
+
+    .row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; }
+    .open span { min-width: 0; }
+    .name { display: block; font-weight: 600; line-height: 1.25; }
+    .sub { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+    .tile { flex: none; width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; }
+    svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .add { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); display: grid; place-items: center; }
+    .add[aria-pressed=true] { background: var(--accent); color: #fff; }
+
+    /* My meals */
+    .meal { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .meal .name { font-size: 17px; }
+    .meal.cooked .name { text-decoration: line-through; color: var(--muted); }
+    .remove { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+    .controls { display: flex; gap: 8px; margin-top: 10px; }
+    .stepper { flex: none; display: flex; align-items: center; height: 44px; border: 1px solid var(--control); border-radius: 10px; font-size: 15px; }
+    .stepper button { width: 42px; height: 42px; font-size: 20px; }
+    .stepper span { min-width: 66px; text-align: center; }
+    .cook { flex: 1; height: 44px; border: 1px solid var(--control); border-radius: 10px; font-size: 15px; font-weight: 500; }
+    .cook[aria-pressed=true] { background: var(--green); border-color: var(--green); color: #fff; }
+
+    /* Shopping list */
+    .top { padding-top: 16px; }
+    .add-form { display: flex; gap: 8px; margin: 14px 0 6px; }
+    .add-form input { flex: 1; }
+    .group { margin-top: 20px; }
+    .item { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--green); }
+    .item::before { content: 'Got it'; position: absolute; inset: 0 14px 0 auto; display: flex; align-items: center; color: #fff; font-weight: 600; }
+    .item label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; background: #fff; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 0.18s; }
+    .item label.dragging { transition: none; }
+    .item input { flex: none; width: 24px; height: 24px; accent-color: var(--accent); }
+    .item .what { flex: 1; min-width: 0; line-height: 1.25; font-weight: 500; }
+    .item small { display: block; font-size: 13px; font-weight: 400; line-height: 1.3; color: var(--muted); }
+    .item .amt { flex: none; max-width: 38%; text-align: right; font-size: 15px; line-height: 1.25; }
+    .item.done b { text-decoration: line-through; color: var(--muted); }
+    .item b { font-weight: 500; }
+    /* Same action as the swipe, for keyboards and screen readers */
+    .item .alt { position: absolute; right: 0; top: 4px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+    .item .alt:focus { width: auto; height: 44px; opacity: 1; padding: 0 14px; border-radius: 10px; background: var(--green); color: #fff; }
+    .got { margin: 26px calc(-1 * var(--gutter)) 0; padding: 14px var(--gutter) 8px; background: var(--green-bg); }
+    .got .btn, .got .link { color: var(--green); border-color: var(--green); }
+    .got li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid #bdd9ca; }
+    ul { list-style: none; }
+
+    /* Bottom bar and undo message */
+    .dock { position: fixed; inset: auto 0 0; z-index: 6; }
+    .toast { background: var(--text); color: #fff; font-size: 15px; }
+    .toast .link { color: #ffc9a3; }
+    .bar { display: block; width: 100%; background: var(--accent); color: #fff; padding-bottom: env(safe-area-inset-bottom); }
+    .bar > span { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 15px; }
+    .bar strong { display: flex; align-items: center; gap: 6px; font-size: 17px; }
+
+    /* Recipe */
+    dialog { width: 100%; max-width: 760px; height: 100%; max-height: none; margin: 0 auto; border: 0; background: #fff; color: inherit; }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: rgba(38, 34, 30, 0.5); }
+    .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .hero { padding: 10px var(--gutter) 22px; }
+    .hero .back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-right: 12px; font-weight: 600; }
+    .hero > svg { margin: 10px 0 12px; }
+    .hero h2 { font-size: 28px; line-height: 1.12; margin-bottom: 8px; }
+    .hero p { font-size: 15px; }
+    .detail { padding: 18px var(--gutter) 28px; }
+    .detail h3 { margin: 0 0 4px; }
+    .detail section + section { margin-top: 22px; }
+    .detail li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .detail li span:first-child { font-weight: 500; }
+    .detail li span:last-child { max-width: 55%; text-align: right; color: var(--muted); }
+    .method { white-space: pre-line; }
+    dialog .btn { flex: none; min-height: 64px; border-radius: 0; font-size: 17px; }
+
+    @media (min-width: 800px) { :root { --gutter: 24px; } .chips { flex-wrap: wrap; } }
+    @media (prefers-reduced-motion: reduce) { .item label { transition: none; } }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Dinner Planner</h1>
-  <nav>
-    <button data-tab="week" class="active">This Week</button>
-    <button data-tab="recipes">Recipes</button>
-    <button data-tab="shopping">Shopping List</button>
-  </nav>
+  <div class="wrap">
+    <h1>Dinner Planner</h1>
+    <nav id="nav"></nav>
+  </div>
 </header>
 
-<main>
-  <!-- Recipes tab -->
-  <div id="tab-recipes" class="tab">
-    <div class="recipes-header">
-      <h2>Your Recipes</h2>
-      <p>All your saved dinners.</p>
+<main class="wrap">
+  <div id="tab-recipes">
+    <div class="filters">
+      <input id="search" class="field" type="search" placeholder="Search, e.g. tofu" aria-label="Search recipes or ingredients" autocomplete="off" />
+      <select id="book" class="field" aria-label="Cookbook"></select>
     </div>
-    <div class="recipe-grid" id="recipe-grid"></div>
+    <div class="chips" id="types"></div>
+    <div id="recipe-list"></div>
   </div>
-
-  <!-- Week tab -->
-  <div id="tab-week" class="tab active">
-    <div class="week-header">
-      <div>
-        <h2>This Week</h2>
-        <p id="week-subtitle">Pick meals to include, then generate a plan.</p>
-      </div>
-      <button class="btn" id="generate-btn">Generate Plan</button>
-    </div>
-    <div class="recipe-picker">
-      <div class="recipe-picker-label">Must include</div>
-      <div class="recipe-picker-list" id="recipe-picker-list"></div>
-    </div>
-    <div id="week-error"></div>
-    <div class="week-grid" id="week-grid"></div>
-  </div>
-
-  <!-- Shopping list tab -->
-  <div id="tab-shopping" class="tab">
-    <div class="shop-header">
-      <div>
-        <h2>Shopping List</h2>
-        <p id="shop-subtitle">Based on this week's dinners.</p>
-      </div>
-      <button class="btn-ghost" id="clear-checked-btn">Clear checked</button>
-    </div>
-    <form class="add-item-form" id="add-item-form">
-      <input type="text" id="add-item-input" placeholder="Add an item…" autocomplete="off" />
-      <button type="submit" class="btn">Add</button>
+  <div id="tab-meals" class="top" hidden></div>
+  <div id="tab-shop" class="top" hidden>
+    <div id="shop-head"></div>
+    <form class="add-form" id="add-form">
+      <input id="add-input" class="field" placeholder="Add milk, bread…" aria-label="Add your own item" autocomplete="off" />
+      <button class="btn">Add</button>
     </form>
-    <div id="shopping-list"></div>
+    <div id="shop-list"></div>
   </div>
 </main>
 
-<!-- Recipe detail modal -->
-<div class="modal-backdrop" id="recipe-modal">
-  <div class="modal">
-    <button class="modal-close" id="recipe-modal-close">×</button>
-    <h2 id="recipe-modal-title"></h2>
-    <p id="recipe-modal-source" style="color:var(--muted);font-size:0.8rem;margin-top:4px;margin-bottom:0"></p>
-    <ul class="recipe-detail-ingredients" id="recipe-modal-ingredients"></ul>
-    <div class="recipe-detail-instructions" id="recipe-modal-instructions"></div>
-  </div>
+<div class="dock">
+  <div class="toast" id="toast" role="status" hidden></div>
+  <button class="bar" id="bar" data-act="tab" data-id="shop" hidden></button>
 </div>
 
-<!-- Swap modal -->
-<div class="modal-backdrop" id="swap-modal">
-  <div class="modal">
-    <button class="modal-close" id="modal-close">×</button>
-    <h2>Swap Meal</h2>
-    <p id="modal-day-label"></p>
-    <div class="modal-list" id="modal-list"></div>
-  </div>
-</div>
+<dialog id="recipe" aria-labelledby="recipe-title"></dialog>
 
 <script>
-  const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  const LS = {
-    selected: 'mp_selected',
-    plan: 'mp_plan',
-    checked: 'mp_checked',
-    custom: 'mp_custom',
-    cooked: 'mp_cooked',
-    removed: 'mp_removed_v2',
+  // ---- Recipe types: label, tile colour, ink colour, icon ----
+  // Each recipe in recipes.json has a "type"; anything unknown shows as "other".
+  const TYPES = {
+    traybake: ['Traybakes', '#ffd9a8', '#5f3600', 'M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM1 9h22M7 13h2M12 15h2M16 12h1'],
+    curry: ['Curries and stews', '#f9c0b4', '#741d0f', 'M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 13h2M20 13h2M3 7h18M12 4v3'],
+    pasta: ['Pasta and noodles', '#ffe98f', '#544100', 'M3 12h18a9 8 0 0 1-18 0zM7 12V5M10 12V5M13 12V5M5 5.5l15-2'],
+    bowl: ['Rice and bowls', '#bfe3d0', '#0f4a33', 'M3 12h18a9 8 0 0 1-18 0zM5 12a7 6 0 0 1 14 0'],
+    salad: ['Salads', '#d3e8a0', '#354d06', 'M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19l9-9'],
+    other: ['Everything else', '#c9d6f5', '#1f3670', 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3'],
   };
+  const typeOf = r => (TYPES[r.type] ? r.type : 'other');
 
-  let recipes = [];
-  let selectedIds = load(LS.selected) || [];
-  let weekPlan = load(LS.plan) || DAYS.map(d => ({ day: d, recipe: null }));
-  let checkedItems = load(LS.checked) || {};
-  let customItems = load(LS.custom) || [];
-  let cookedDays = load(LS.cooked) || [];
-  let removedKeys = load(LS.removed) || [];
-  // The old list could hide ingredients cleared in earlier weeks, so start afresh.
-  localStorage.removeItem('mp_removed');
-  let swapTargetDay = null;
-
-  // Ingredients that are always in stock — omit from shopping list
+  // ---- Ingredients ----
+  // Always in stock, so left off the shopping list
   const SKIP_INGREDIENTS = new Set([
     'olive oil', 'extra virgin olive oil', 'groundnut oil', 'vegetable oil',
     'coconut oil or neutral oil', 'coconut or groundnut oil', 'groundnut or vegetable oil',
-    'rapeseed oil', 'sea salt', 'sea salt flakes', 'salt', 'black pepper',
-    'white pepper', 'ground black pepper',
+    'neutral oil (vegetable or rapeseed)', 'rapeseed oil',
+    'sea salt', 'fine sea salt', 'sea salt flakes', 'salt', 'black pepper',
+    'white pepper', 'ground black pepper', 'salt and black pepper',
   ]);
 
-  // Map ingredient name variants to a single canonical name
+  // Name variants that should share one line on the list
   const INGREDIENT_ALIASES = {
     'light soy sauce': 'soy sauce',
     'soy or tamari sauce': 'soy sauce',
+    'tamari or soy sauce': 'soy sauce',
+    'green olives': 'olives',
     'pitted green olives': 'olives',
     'pitted black olives': 'olives',
     'black olives': 'olives',
     'crunchy peanut butter': 'peanut butter',
+    'smooth peanut butter': 'peanut butter',
+    'carrot': 'carrots',
+    'lime': 'limes',
+    'lemon': 'lemons',
+    'avocado': 'avocados',
+    'courgette': 'courgettes',
+    'ginger': 'fresh ginger',
+    'root ginger': 'fresh ginger',
+    'coriander': 'fresh coriander',
+    'toasted sesame seeds': 'sesame seeds',
   };
-
-  function canonicalIngredient(name) {
-    const key = name.toLowerCase().trim();
-    if (SKIP_INGREDIENTS.has(key)) return null;
-    return INGREDIENT_ALIASES[key] || name;
-  }
+  const nameOf = name => INGREDIENT_ALIASES[name.toLowerCase().trim()] || name;
+  const isSkipped = name => SKIP_INGREDIENTS.has(name.toLowerCase().trim());
 
   const CATEGORY_KEYWORDS = {
     Meat: ['chicken','beef','lamb','pork','bacon','ham','sausage','mince','steak','turkey','duck','veal','chorizo','salami','pepperoni','venison','brisket','rib','loin'],
@@ -728,477 +239,408 @@
     return null;
   }
 
-  function load(key) {
-    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  // ---- Amounts: "3½ tbsp", "1 x 400g tin", "2-3", "handful" ----
+  const FRACTIONS = { '¼': 0.25, '½': 0.5, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+  const NUMBER = /^(\d+(?:\.\d+)?[¼½¾⅓⅔]?|[¼½¾⅓⅔])(?:-(\d+))?/;
+
+  function toNumber(text) {
+    const whole = text.match(/^[\d.]+/);
+    const fraction = text.match(/[¼½¾⅓⅔]/);
+    return (whole ? parseFloat(whole[0]) : 0) + (fraction ? FRACTIONS[fraction[0]] : 0);
   }
 
-  function save(key, val) {
-    localStorage.setItem(key, JSON.stringify(val));
+  function showNumber(n, unit = '') {
+    if (n >= 20) return String(Math.round(n));
+    if (/^\s*(litre|cm)/.test(unit)) return String(Math.round(n * 10) / 10);
+    const quarters = Math.max(0.25, Math.round(n * 4) / 4);
+    const whole = Math.floor(quarters);
+    const part = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[quarters - whole] || '';
+    return (whole || '') + part;
   }
 
-  // --- Nav ---
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      if (btn.dataset.tab === 'shopping') renderShopping();
-      if (btn.dataset.tab === 'recipes') renderRecipeGrid();
+  function scaleAmount(amount, factor) {
+    const m = amount.match(NUMBER);
+    if (!m || factor === 1) return amount;
+    const unit = amount.slice(m[0].length);
+    return showNumber(toNumber(m[1]) * factor, unit) + (m[2] ? '-' + showNumber(m[2] * factor, unit) : '') + unit;
+  }
+
+  // Shopping version: drops preparation notes, and takes the top of a range
+  function parseAmount(amount, factor) {
+    const text = amount.split(/[,(]/)[0].trim();
+    const m = text.match(NUMBER);
+    if (!m) return { text };
+    return { n: Math.max(toNumber(m[1]), Number(m[2] || 0)) * factor, unit: text.slice(m[0].length) };
+  }
+
+  // ---- Saved state ----
+  const STORE = 'dinner_planner_v1';
+  const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+
+  let recipes = [];
+  let byId = {};
+  // meals: [{ id, servings, cooked }]; extras: [{ id, name, category }]
+  // done, got and cleared are keyed by ingredient name, or "custom__<id>" for extras
+  let state = { meals: [], extras: [], done: {}, got: {}, cleared: {} };
+  // Screen only, not saved
+  let tab = 'recipes', query = '', book = '', type = '', undoTo = null, toastTimer = null;
+  const scrollFor = {};
+
+  // First visit since the seven-day version: carry over its meals, ticks and added items.
+  // Its list of hidden ingredients is dropped on purpose, as it could hide things still needed.
+  function fromOldVersion() {
+    const next = { meals: [], extras: read('mp_custom') || [], done: {}, got: {}, cleared: {} };
+    const cookedDays = read('mp_cooked') || [];
+    (read('mp_plan') || []).forEach(({ day, recipe }) => {
+      if (!recipe || !byId[recipe.id] || next.meals.some(m => m.id === recipe.id)) return;
+      next.meals.push({ id: recipe.id, servings: byId[recipe.id].servings, cooked: cookedDays.includes(day) });
     });
-  });
-
-  // --- Load recipes ---
-  async function loadRecipes() {
-    const res = await fetch('/recipes.json');
-    recipes = await res.json();
-    renderRecipeGrid();
-    renderRecipePicker();
-    renderWeek();
+    Object.entries(read('mp_checked') || {}).forEach(([key, on]) => {
+      if (on) next.done[key.startsWith('custom__') ? key : nameOf(key)] = true;
+    });
+    return next;
   }
 
-  // --- Recipes tab (read-only) ---
-  function renderRecipeGrid() {
-    const grid = document.getElementById('recipe-grid');
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* private mode or full: carry on unsaved */ }
+  }
 
-    const plannedIds = new Set(
-      weekPlan.filter(e => e.recipe).map(e => e.recipe.id)
-    );
+  // Every change goes through here. With a message, it can be undone.
+  function change(fn, message) {
+    const before = JSON.stringify(state);
+    fn();
+    save();
+    undoTo = message ? before : null;
+    render();
+    showToast(message);
+  }
 
-    function recipeCard(r, isPlanned) {
-      const src = r.source
-        ? `${r.source.book}${r.source.page ? `, p.${r.source.page}` : ''}`
-        : '';
-      return `
-        <div class="recipe-card${isPlanned ? ' recipe-card--this-week' : ''}" data-id="${r.id}" role="button" tabindex="0">
-          ${isPlanned ? '<span class="this-week-badge">This week</span>' : ''}
-          <h3>${r.name}</h3>
-          <span class="tag">${r.category}</span>
-          ${src ? `<span class="source">${src}</span>` : ''}
-        </div>`;
-    }
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    const el = $('toast');
+    el.hidden = !message;
+    el.innerHTML = message ? `<div class="wrap between"><span>${esc(message)}</span><button class="link" data-act="undo">Undo</button></div>` : '';
+    if (message) toastTimer = setTimeout(() => showToast(''), 8000);
+  }
 
-    const planned = recipes.filter(r => plannedIds.has(r.id));
-    const rest = recipes.filter(r => !plannedIds.has(r.id));
+  // ---- Shopping list ----
+  function shoppingItems() {
+    const items = {};
+    state.meals.filter(m => !m.cooked).forEach(m => {
+      const r = byId[m.id];
+      r.ingredients.forEach(({ name: raw, amount, category }) => {
+        if (isSkipped(raw)) return;
+        const name = nameOf(raw);
+        const item = items[name] = items[name] || { key: name, name, category, parts: [], from: [] };
+        const part = parseAmount(amount || '', m.servings / r.servings);
+        const same = item.parts.find(p => part.n ? p.n && p.unit === part.unit : p.text === part.text);
+        if (same && part.n) same.n += part.n;
+        else if (!same && (part.n || part.text)) item.parts.push(part);
+        if (!item.from.includes(r.name)) item.from.push(r.name);
+      });
+    });
+    const fromMeals = Object.values(items).filter(i => !state.cleared[i.key]).map(i => ({
+      ...i, amount: i.parts.map(p => p.n ? showNumber(p.n, p.unit) + p.unit : p.text).join(' + '),
+    }));
+    const extras = state.extras.map(e => ({ key: `custom__${e.id}`, name: e.name, category: e.category || 'Extra', amount: '', from: [] }));
+    return [...fromMeals, ...extras];
+  }
 
-    let html = '';
-    if (planned.length > 0) {
-      html += '<div class="recipe-section-label">This week</div>';
-      html += planned.map(r => recipeCard(r, true)).join('');
-      if (rest.length > 0) {
-        html += '<hr class="recipe-section-divider">';
-        html += '<div class="recipe-section-label">All recipes</div>';
-      }
-    }
-    html += rest.map(r => recipeCard(r, false)).join('');
+  function lists() {
+    const all = shoppingItems();
+    const list = all.filter(i => !state.got[i.key]);
+    return { list, got: all.filter(i => state.got[i.key]), ticked: list.filter(i => state.done[i.key]), left: list.filter(i => !state.done[i.key]).length };
+  }
 
-    grid.innerHTML = html;
-
-    grid.querySelectorAll('.recipe-card').forEach(card => {
-      card.addEventListener('click', () => openRecipeModal(card.dataset.id));
+  // Take items off for good: hides a recipe's ingredient, deletes something added by hand
+  function removeItems(items) {
+    items.forEach(({ key }) => {
+      delete state.done[key];
+      delete state.got[key];
+      if (key.startsWith('custom__')) state.extras = state.extras.filter(e => `custom__${e.id}` !== key);
+      else state.cleared[key] = true;
     });
   }
 
-  // --- Recipe picker on week tab ---
-  function renderRecipePicker() {
-    const list = document.getElementById('recipe-picker-list');
-    list.innerHTML = recipes.map(r => `
-      <div class="recipe-pill ${selectedIds.includes(r.id) ? 'selected' : ''}" data-id="${r.id}">
-        ${selectedIds.includes(r.id) ? '<span class="pill-check">✓</span>' : ''}
-        ${r.name}
+  // ---- Actions ----
+  const shorten = s => (s.length > 26 ? s.slice(0, 25).trim() + '…' : s);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const mealFor = id => state.meals.find(m => m.id === id);
+
+  function toggleMeal(id) {
+    const r = byId[id];
+    const picked = !!mealFor(id);
+    change(() => {
+      if (picked) { state.meals = state.meals.filter(m => m.id !== id); return; }
+      state.meals.push({ id, servings: r.servings, cooked: false });
+      // A new meal needs its ingredients, even ones already ticked, swiped or cleared
+      r.ingredients.forEach(i => ['done', 'got', 'cleared'].forEach(k => delete state[k][nameOf(i.name)]));
+    }, `${picked ? 'Removed' : 'Added'} ${shorten(r.name)}`);
+  }
+
+  function markGot(key) {
+    const item = shoppingItems().find(i => i.key === key);
+    if (item) change(() => { state.got[key] = true; delete state.done[key]; }, `${shorten(item.name)} moved to Got it`);
+  }
+
+  const ACTIONS = {
+    tab: id => showTab(id),
+    type: id => { type = id; renderRecipes(); },
+    toggle: id => toggleMeal(id),
+    open: id => openRecipe(id),
+    close: () => history.back(),
+    surprise: () => {
+      const options = matching().filter(r => !mealFor(r.id));
+      if (options.length) toggleMeal(options[Math.floor(Math.random() * options.length)].id);
+    },
+    less: id => change(() => { const m = mealFor(id); m.servings = Math.max(1, m.servings - 1); }),
+    more: id => change(() => { const m = mealFor(id); m.servings = Math.min(20, m.servings + 1); }),
+    cook: id => change(() => { const m = mealFor(id); m.cooked = !m.cooked; }),
+    got: key => markGot(key),
+    back: key => change(() => { delete state.got[key]; }),
+    clearTicked: () => { const { ticked } = lists(); change(() => removeItems(ticked), `${plural(ticked.length, 'item')} cleared`); },
+    removeGot: () => { const { got } = lists(); change(() => removeItems(got), `${plural(got.length, 'item')} removed`); },
+    newShop: () => change(() => { state = { meals: [], extras: [], done: {}, got: {}, cleared: {} }; }, 'Meals and list cleared'),
+    undo: () => { if (undoTo) { state = JSON.parse(undoTo); change(() => {}); } },
+  };
+
+  // ---- Screens ----
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const icon = (d, size, width) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="${width}"><path d="${d}"/></svg>`;
+  const tile = r => { const [, bg, ink, d] = TYPES[typeOf(r)]; return `<span class="tile" style="background:${bg};color:${ink}">${icon(d, 30, 1.7)}</span>`; };
+  const sourceOf = r => (r.source ? `${r.source.book}${r.source.page ? `, page ${r.source.page}` : ''}` : '');
+
+  function matching() {
+    const q = query.trim().toLowerCase();
+    return recipes.filter(r =>
+      (!type || typeOf(r) === type) &&
+      (!book || r.source?.book === book) &&
+      (!q || r.name.toLowerCase().includes(q) || r.ingredients.some(i => i.name.toLowerCase().includes(q))));
+  }
+
+  function renderRecipes() {
+    $('types').innerHTML = [['', 'All'], ...Object.entries(TYPES).map(([k, t]) => [k, t[0]])]
+      .map(([k, label]) => `<button data-act="type" data-id="${k}" aria-pressed="${type === k}">${label}</button>`).join('');
+    const q = query.trim().toLowerCase();
+    const found = matching();
+    $('recipe-list').innerHTML = `
+      <div class="between"><span class="muted">${plural(found.length, 'recipe')}</span><button class="link" data-act="surprise">Surprise me</button></div>
+      ${found.map(r => {
+        const picked = !!mealFor(r.id);
+        const hit = q && !r.name.toLowerCase().includes(q) && r.ingredients.find(i => i.name.toLowerCase().includes(q));
+        return `
+          <div class="row">
+            <button class="open" data-act="open" data-id="${r.id}">${tile(r)}<span><span class="name">${esc(r.name)}</span><span class="sub">${hit ? `Has ${esc(hit.name)}` : `${esc(r.category)}, serves ${r.servings}`}</span></span></button>
+            <button class="add" data-act="toggle" data-id="${r.id}" aria-pressed="${picked}" aria-label="${picked ? 'Remove' : 'Add'} ${esc(r.name)}">${icon(picked ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14', 22, 2.4)}</button>
+          </div>`;
+      }).join('') || '<p style="margin-top:20px">No recipes match. Try another ingredient, or choose All.</p>'}`;
+  }
+
+  function renderMeals() {
+    const n = state.meals.length;
+    $('tab-meals').innerHTML = `
+      <h2>${n ? `${plural(n, 'meal')} picked` : 'No meals picked yet'}</h2>
+      ${state.meals.map(m => {
+        const r = byId[m.id];
+        const name = esc(r.name);
+        return `
+          <div class="meal${m.cooked ? ' cooked' : ''}">
+            <div class="between">
+              <button class="open" data-act="open" data-id="${m.id}">${tile(r)}<span class="name">${name}</span></button>
+              <button class="remove" data-act="toggle" data-id="${m.id}" aria-label="Remove ${name}">${icon('M6 6l12 12M18 6L6 18', 20, 2)}</button>
+            </div>
+            <div class="controls">
+              <div class="stepper">
+                <button data-act="less" data-id="${m.id}" aria-label="Fewer servings of ${name}">−</button>
+                <span>Serves ${m.servings}</span>
+                <button data-act="more" data-id="${m.id}" aria-label="More servings of ${name}">+</button>
+              </div>
+              <button class="cook" data-act="cook" data-id="${m.id}" aria-pressed="${!!m.cooked}">Cooked</button>
+            </div>
+          </div>`;
+      }).join('')}
+      <button class="btn outline wide" data-act="tab" data-id="recipes">${n ? 'Add another meal' : 'Choose recipes'}</button>`;
+  }
+
+  const GROUPS = { Veg: 'Fruit, veg and herbs', Dairy: 'Dairy', Meat: 'Meat', Seafood: 'Fish', Pantry: 'Cupboard', Extra: 'Your extras' };
+
+  function renderShop() {
+    const { list, got, ticked, left } = lists();
+    const empty = !list.length && !got.length;
+    $('shop-head').innerHTML = `
+      <div class="between">
+        <h2>${left ? `${left} to buy` : empty && !state.meals.length ? 'Nothing to buy yet' : 'All done'}</h2>
+        ${ticked.length ? `<button class="btn outline small" data-act="clearTicked">Clear ${ticked.length} ticked</button>` : ''}
       </div>
-    `).join('');
-
-    list.querySelectorAll('.recipe-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const id = pill.dataset.id;
-        selectedIds = selectedIds.includes(id)
-          ? selectedIds.filter(x => x !== id)
-          : [...selectedIds, id];
-        save(LS.selected, selectedIds);
-        renderRecipePicker();
-      });
-    });
+      <p class="muted">${empty && !state.meals.length ? 'Pick some recipes and their ingredients appear here.' : 'Swipe left on anything you already have.'}</p>`;
+    const groupOf = i => (GROUPS[i.category] ? i.category : 'Extra');
+    $('shop-list').innerHTML = Object.entries(GROUPS).map(([cat, title]) => {
+      const items = list.filter(i => groupOf(i) === cat);
+      return items.length ? `<section class="group"><h3>${title}</h3>${items.map(i => `
+        <div class="item${state.done[i.key] ? ' done' : ''}">
+          <label data-swipe="${esc(i.key)}">
+            <input type="checkbox" data-tick="${esc(i.key)}" ${state.done[i.key] ? 'checked' : ''} />
+            <span class="what"><b>${esc(i.name)}</b>${i.from.length ? `<small>${esc(i.from.join(', '))}</small>` : ''}</span>
+            <span class="amt">${esc(i.amount)}</span>
+          </label>
+          <button class="alt" data-act="got" data-id="${esc(i.key)}" aria-label="Already got ${esc(i.name)}">Got it</button>
+        </div>`).join('')}</section>` : '';
+    }).join('') + (got.length ? `
+      <section class="got">
+        <div class="between"><h3>Got it (${got.length})</h3><button class="btn outline small" data-act="removeGot">Remove all</button></div>
+        <ul>${got.map(i => `<li><span>${esc(i.name)}</span><button class="link" data-act="back" data-id="${esc(i.key)}" aria-label="Put back ${esc(i.name)}">Put back</button></li>`).join('')}</ul>
+      </section>` : '') + (state.meals.length || state.extras.length
+        ? '<button class="btn outline wide" data-act="newShop">Start a new shop</button>'
+        : '<button class="btn wide" data-act="tab" data-id="recipes">Choose recipes</button>');
   }
 
-  // --- Week tab ---
-  function renderWeek() {
-    const grid = document.getElementById('week-grid');
-    const last = weekPlan.length - 1;
-    grid.innerHTML = weekPlan.map((entry, i) => {
-      const cooked = cookedDays.includes(entry.day);
-      return `
-        <div class="day-row ${cooked ? 'cooked' : ''}">
-          <div class="reorder-btns">
-            <button class="reorder-btn up-btn" data-up="${i}" ${i === 0 ? 'disabled' : ''} title="Move up">▲</button>
-            <button class="reorder-btn down-btn" data-down="${i}" ${i === last ? 'disabled' : ''} title="Move down">▼</button>
-          </div>
-          <button class="tick-btn ${cooked ? 'ticked' : ''}" data-tick="${i}" title="Mark as cooked">✓</button>
-          <span class="day-label">${entry.day}</span>
-          ${entry.recipe
-            ? `<div class="day-meal">
-                 <div class="meal-name">${entry.recipe.name}</div>
-                 <div class="meal-meta">
-                   <span class="category">${entry.recipe.category}</span>
-                   <span class="meal-actions">
-                     <button class="action-link swap-btn" data-swap="${i}">Swap</button>
-                     <button class="action-link move-btn" data-move="${i}">Move</button>
-                     <button class="action-link clear-btn" data-clear="${i}">Clear</button>
-                   </span>
-                 </div>
-               </div>`
-            : `<div class="day-meal">
-                 <div class="meal-name day-empty">No meal planned</div>
-                 <div class="meal-meta">
-                   <button class="action-link swap-btn" data-swap="${i}">Pick meal</button>
-                 </div>
-               </div>`
-          }
-        </div>`;
-    }).join('');
-
-    grid.querySelectorAll('.tick-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const day = weekPlan[parseInt(btn.dataset.tick)].day;
-        cookedDays = cookedDays.includes(day)
-          ? cookedDays.filter(d => d !== day)
-          : [...cookedDays, day];
-        save(LS.cooked, cookedDays);
-        renderWeek();
-      });
-    });
-
-    grid.querySelectorAll('.swap-btn').forEach(btn => {
-      btn.addEventListener('click', () => openSwapModal(parseInt(btn.dataset.swap)));
-    });
-
-    grid.querySelectorAll('.move-btn').forEach(btn => {
-      btn.addEventListener('click', () => openMoveModal(parseInt(btn.dataset.move)));
-    });
-
-    grid.querySelectorAll('.clear-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.dataset.clear);
-        weekPlan[i].recipe = null;
-        save(LS.plan, weekPlan);
-        renderWeek();
-      });
-    });
-
-    grid.querySelectorAll('.up-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.dataset.up);
-        const tmp = weekPlan[i].recipe;
-        weekPlan[i].recipe = weekPlan[i - 1].recipe;
-        weekPlan[i - 1].recipe = tmp;
-        save(LS.plan, weekPlan);
-        renderWeek();
-      });
-    });
-
-    grid.querySelectorAll('.down-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.dataset.down);
-        const tmp = weekPlan[i].recipe;
-        weekPlan[i].recipe = weekPlan[i + 1].recipe;
-        weekPlan[i + 1].recipe = tmp;
-        save(LS.plan, weekPlan);
-        renderWeek();
-      });
-    });
+  function renderFrame() {
+    const n = state.meals.length;
+    $('nav').innerHTML = [['recipes', 'Recipes'], ['meals', n ? `My meals (${n})` : 'My meals'], ['shop', 'Shopping list']]
+      .map(([k, label]) => `<button data-act="tab" data-id="${k}" ${tab === k ? 'aria-current="page"' : ''}>${label}</button>`).join('');
+    ['recipes', 'meals', 'shop'].forEach(k => { $(`tab-${k}`).hidden = tab !== k; });
+    $('bar').hidden = tab === 'shop' || !n;
+    $('bar').innerHTML = `<span class="wrap"><span>${plural(n, 'meal')}, ${lists().left} to buy</span><strong>Shopping list ${icon('M5 12h14M13 6l6 6-6 6', 20, 2.4)}</strong></span>`;
   }
 
-  // --- Move modal ---
-  let moveSrcIndex = null;
-
-  function openMoveModal(srcIndex) {
-    moveSrcIndex = srcIndex;
-    const srcDay = weekPlan[srcIndex].day;
-    document.getElementById('modal-day-label').textContent =
-      `Move ${srcDay}'s meal to which day?`;
-    const list = document.getElementById('modal-list');
-    list.innerHTML = weekPlan
-      .filter((_, i) => i !== srcIndex)
-      .map(entry => `
-        <button class="modal-recipe-btn" data-move-to="${DAYS.indexOf(entry.day)}">
-          <span>${entry.day}</span>
-          <span class="tag">${entry.recipe ? entry.recipe.name : '— free —'}</span>
-        </button>`).join('');
-    list.querySelectorAll('.modal-recipe-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const destIdx = parseInt(btn.dataset.moveTo);
-        const tmp = weekPlan[moveSrcIndex].recipe;
-        weekPlan[moveSrcIndex].recipe = weekPlan[destIdx].recipe;
-        weekPlan[destIdx].recipe = tmp;
-        save(LS.plan, weekPlan);
-        closeModal();
-        renderWeek();
-      });
-    });
-    document.getElementById('swap-modal').classList.add('open');
-  }
-
-  document.getElementById('generate-btn').addEventListener('click', generatePlan);
-
-  async function generatePlan() {
-    const btn = document.getElementById('generate-btn');
-    const errorEl = document.getElementById('week-error');
-    errorEl.innerHTML = '';
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Generating…';
-
-    try {
-      const res = await fetch('/api/generate-plan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ selectedIds }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Server error');
-      weekPlan = data.plan;
-      save(LS.plan, weekPlan);
-      cookedDays = [];
-      save(LS.cooked, cookedDays);
-      // Only clear recipe-ingredient checks — custom items aren't week-specific
-      // and should keep their checked/purchased state across regeneration.
-      Object.keys(checkedItems).forEach(key => {
-        if (!key.startsWith('custom__')) delete checkedItems[key];
-      });
-      save(LS.checked, checkedItems);
-      removedKeys = [];
-      save(LS.removed, removedKeys);
-      renderWeek();
-    } catch (err) {
-      errorEl.innerHTML = `<div class="error-banner">Could not generate plan: ${err.message}</div>`;
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Generate Plan';
+  // Redraws the open tab, keeping keyboard focus on the same control
+  function render() {
+    const el = document.activeElement;
+    const { act, id, tick } = el?.dataset || {};
+    renderFrame();
+    ({ recipes: renderRecipes, meals: renderMeals, shop: renderShop })[tab]();
+    if ($('recipe').open) renderRecipe();
+    if (act || tick) {
+      const find = tick ? `[data-tick="${CSS.escape(tick)}"]` : `[data-act="${act}"][data-id="${CSS.escape(id || '')}"]`;
+      ($('recipe').open ? $('recipe') : document).querySelector(find)?.focus({ preventScroll: true });
     }
   }
 
-  // --- Swap modal ---
-  function openSwapModal(dayIndex) {
-    swapTargetDay = dayIndex;
-    const entry = weekPlan[dayIndex];
-    document.getElementById('modal-day-label').textContent =
-      `Choose a meal for ${entry.day}`;
-
-    const list = document.getElementById('modal-list');
-    list.innerHTML = recipes.map(r => `
-      <button class="modal-recipe-btn" data-recipe-id="${r.id}">
-        <span>${r.name}</span>
-        <span class="tag">${r.category}</span>
-      </button>
-    `).join('');
-
-    list.querySelectorAll('.modal-recipe-btn').forEach(btn => {
-      btn.addEventListener('click', () => swapMeal(btn.dataset.recipeId));
-    });
-
-    document.getElementById('swap-modal').classList.add('open');
+  function showTab(next) {
+    scrollFor[tab] = scrollY;
+    tab = next;
+    showToast('');
+    render();
+    scrollTo(0, tab === 'recipes' ? scrollFor.recipes || 0 : 0);
   }
 
-  function swapMeal(recipeId) {
-    const recipe = recipes.find(r => r.id === recipeId);
-    weekPlan[swapTargetDay].recipe = recipe;
-    save(LS.plan, weekPlan);
-    Object.keys(checkedItems).forEach(key => {
-      if (!key.startsWith('custom__')) delete checkedItems[key];
-    });
-    save(LS.checked, checkedItems);
-    // A newly picked meal needs its ingredients, even ones cleared from an earlier shop
-    const needed = new Set(recipe.ingredients.map(i => canonicalIngredient(i.name)));
-    removedKeys = removedKeys.filter(key => !needed.has(key));
-    save(LS.removed, removedKeys);
-    closeModal();
-    renderWeek();
+  // ---- Recipe page. It adds a history entry, so the phone's back button closes it ----
+  let openId = null;
+
+  function openRecipe(id) {
+    openId = id;
+    showToast('');
+    renderRecipe();
+    history.pushState({ recipe: id }, '');
+    $('recipe').showModal();
+    $('recipe').querySelector('.scroll').scrollTop = 0;
   }
 
-  document.getElementById('modal-close').addEventListener('click', closeModal);
-  document.getElementById('swap-modal').addEventListener('click', e => {
-    if (e.target === e.currentTarget) closeModal();
+  function renderRecipe() {
+    const r = byId[openId];
+    const meal = mealFor(r.id);
+    const servings = meal ? meal.servings : r.servings;
+    const [, bg, ink, d] = TYPES[typeOf(r)];
+    const top = $('recipe').querySelector('.scroll')?.scrollTop || 0;
+    $('recipe').innerHTML = `
+      <div class="scroll">
+        <div class="hero" style="background:${bg};color:${ink}">
+          <button class="back" data-act="close">${icon('M19 12H5M11 6l-6 6 6 6', 20, 2.4)}Back</button>
+          ${icon(d, 72, 1.2)}
+          <h2 id="recipe-title">${esc(r.name)}</h2>
+          <p>${esc(r.category)}, serves ${servings}</p>
+          <p>${esc(sourceOf(r))}</p>
+        </div>
+        <div class="detail">
+          ${r.notes ? `<section><h3>Notes</h3><p>${esc(r.notes)}</p></section>` : ''}
+          <section><h3>Ingredients</h3><ul>${r.ingredients.map(i => `<li><span>${esc(i.name)}</span><span>${esc(scaleAmount(i.amount || '', servings / r.servings))}</span></li>`).join('')}</ul></section>
+          <section><h3>Method</h3><p class="method">${r.instructions ? esc(r.instructions) : r.source?.book ? `The method is in the book: ${esc(sourceOf(r))}.` : 'No method saved yet.'}</p></section>
+        </div>
+      </div>
+      <button class="btn${meal ? ' outline' : ''}" data-act="toggle" data-id="${r.id}">${meal ? 'Remove from my meals' : 'Add to my meals'}</button>`;
+    $('recipe').querySelector('.scroll').scrollTop = top;
+  }
+
+  addEventListener('popstate', () => { if ($('recipe').open) $('recipe').close(); });
+  $('recipe').addEventListener('cancel', e => { e.preventDefault(); history.back(); });
+
+  // ---- Events ----
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (el) ACTIONS[el.dataset.act](el.dataset.id);
   });
 
-  function closeModal() {
-    document.getElementById('swap-modal').classList.remove('open');
-    swapTargetDay = null;
-  }
+  $('search').addEventListener('input', e => { query = e.target.value; renderRecipes(); });
+  $('book').addEventListener('change', e => { book = e.target.value; renderRecipes(); });
 
-  // --- Shopping list ---
-  function renderShopping() {
-    const container = document.getElementById('shopping-list');
-    const meals = weekPlan.filter(e => e.recipe);
+  $('add-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('add-input').value.trim();
+    if (!name) return;
+    $('add-input').value = '';
+    change(() => state.extras.push({ id: Date.now().toString(), name, category: detectCategory(name) }));
+  });
 
-    if (meals.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <h2>No meals planned yet</h2>
-          <p>Generate a plan on the This Week tab first.</p>
-        </div>`;
+  $('shop-list').addEventListener('change', e => {
+    const key = e.target.dataset.tick;
+    if (key) change(() => { if (e.target.checked) state.done[key] = true; else delete state.done[key]; });
+  });
+
+  // Swipe left on a shopping item to mark it as already got
+  let swipe = null;
+  $('shop-list').addEventListener('pointerdown', e => {
+    const row = e.target.closest('[data-swipe]');
+    swipe = row && e.isPrimary && e.button === 0 ? { row, x: e.clientX, y: e.clientY, dx: 0, on: false } : null;
+  });
+  $('shop-list').addEventListener('pointermove', e => {
+    if (!swipe || !e.isPrimary) return;
+    const dx = Math.min(0, e.clientX - swipe.x);
+    if (!swipe.on) {
+      if (dx > -10 || Math.abs(e.clientY - swipe.y) > -dx) return;
+      swipe.on = true;
+      swipe.row.setPointerCapture(e.pointerId);
+      swipe.row.classList.add('dragging');
+    }
+    swipe.dx = dx;
+    swipe.row.style.transform = `translateX(${dx}px)`;
+  });
+  // Stops the browser treating a swipe as a scroll fling, which would swallow a quick tap afterwards
+  $('shop-list').addEventListener('touchmove', e => { if (swipe?.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  const endSwipe = commit => {
+    const s = swipe;
+    swipe = null;
+    if (!s?.on) return;
+    s.row.classList.remove('dragging');
+    s.row.style.transform = '';
+    // The click that follows a drag must not tick the item
+    const swallow = e => { e.preventDefault(); e.stopPropagation(); };
+    addEventListener('click', swallow, { capture: true, once: true });
+    setTimeout(() => removeEventListener('click', swallow, true), 50);
+    if (commit && s.dx < -80) markGot(s.row.dataset.swipe);
+  };
+  $('shop-list').addEventListener('pointerup', () => endSwipe(true));
+  $('shop-list').addEventListener('pointercancel', () => endSwipe(false));
+
+  // ---- Start ----
+  async function start() {
+    try {
+      const res = await fetch('/recipes.json');
+      if (!res.ok) throw new Error(res.status);
+      recipes = await res.json();
+    } catch {
+      $('recipe-list').innerHTML = '<p style="margin-top:20px">Could not load your recipes. Check your connection and refresh.</p>';
       return;
     }
-
-    // Aggregate ingredients, normalising names and skipping basics
-    const byCategory = {};
-    meals.forEach(({ recipe }) => {
-      recipe.ingredients.forEach(ing => {
-        const canonical = canonicalIngredient(ing.name);
-        if (!canonical) return;
-        const cat = ing.category;
-        if (!byCategory[cat]) byCategory[cat] = [];
-        const existing = byCategory[cat].find(i => i.name === canonical);
-        if (existing) {
-          existing.amounts.push(ing.amount);
-          if (!existing.recipes.includes(recipe.name)) existing.recipes.push(recipe.name);
-        } else {
-          byCategory[cat].push({ name: canonical, amounts: [ing.amount], recipes: [recipe.name] });
-        }
-      });
-    });
-
-    const catOrder = ['Meat', 'Seafood', 'Dairy', 'Veg', 'Pantry', 'Other'];
-
-    // Merge categorized custom items into byCategory so they appear in the right section
-    const categorizedCustomUnchecked = customItems.filter(i => i.category && !checkedItems[`custom__${i.id}`]);
-    const uncategorizedCustom = customItems.filter(i => !i.category && !checkedItems[`custom__${i.id}`]);
-    const checkedCustom = customItems.filter(i => !!checkedItems[`custom__${i.id}`]);
-
-    const allCategories = new Set([...Object.keys(byCategory), ...categorizedCustomUnchecked.map(i => i.category)]);
-    const sorted = [...allCategories].sort((a, b) => (catOrder.indexOf(a) - catOrder.indexOf(b)));
-
-    document.getElementById('shop-subtitle').textContent =
-      `${meals.length} dinner${meals.length > 1 ? 's' : ''} this week`;
-
-    const recipeItem = (item) => {
-      const key = item.name;
-      const checked = !!checkedItems[key];
-      const amountStr = [...new Set(item.amounts)].join(' + ');
-      return `
-        <div class="shop-item ${checked ? 'checked' : ''}" data-key="${key}">
-          <input type="checkbox" id="chk-${key}" ${checked ? 'checked' : ''} />
-          <label for="chk-${key}">
-            <span class="item-label-left">
-              <span>${item.name}</span>
-              <span class="item-meals">${item.recipes.join(' · ')}</span>
-            </span>
-            <span class="amount">${amountStr}</span>
-          </label>
-        </div>`;
-    };
-
-    const customItem = (item) => {
-      const key = `custom__${item.id}`;
-      const checked = !!checkedItems[key];
-      return `
-        <div class="shop-item ${checked ? 'checked' : ''}" data-key="${key}">
-          <input type="checkbox" id="chk-${key}" ${checked ? 'checked' : ''} />
-          <label for="chk-${key}"><span>${item.name}</span></label>
-          <button class="remove-btn" data-custom-id="${item.id}" title="Remove">×</button>
-        </div>`;
-    };
-
-    // Split into unchecked (top) and checked/done (bottom)
-    const checkedRecipe = [];
-    const categorySectionsHtml = sorted.map(cat => {
-      const recipeItems = byCategory[cat] || [];
-      const visible = recipeItems.filter(i => !removedKeys.includes(i.name));
-      const unchecked = visible.filter(i => !checkedItems[i.name]);
-      visible.filter(i => !!checkedItems[i.name]).forEach(i => checkedRecipe.push(i));
-      const customInCat = categorizedCustomUnchecked.filter(i => i.category === cat);
-      if (!unchecked.length && !customInCat.length) return '';
-      return `<div class="shop-category"><h3>${cat}</h3><div class="shop-items">${unchecked.map(recipeItem).join('')}${customInCat.map(customItem).join('')}</div></div>`;
-    }).join('');
-
-    const customUncheckedHtml = uncategorizedCustom.length
-      ? `<div class="shop-category"><h3>Extra</h3><div class="shop-items">${uncategorizedCustom.map(customItem).join('')}</div></div>`
-      : '';
-
-    const doneItems = [...checkedRecipe.map(recipeItem), ...checkedCustom.map(customItem)];
-    const doneHtml = doneItems.length
-      ? `<div class="shop-category shop-done-section"><h3>Done</h3><div class="shop-items">${doneItems.join('')}</div></div>`
-      : '';
-
-    container.innerHTML = categorySectionsHtml + customUncheckedHtml + doneHtml;
-
-    container.querySelectorAll('.shop-item').forEach(row => {
-      const key = row.dataset.key;
-      const checkbox = row.querySelector('input');
-      const toggle = () => {
-        checkedItems[key] = !checkedItems[key];
-        if (!checkedItems[key]) delete checkedItems[key];
-        save(LS.checked, checkedItems);
-        renderShopping();
-      };
-      checkbox.addEventListener('change', toggle);
-      row.addEventListener('click', e => {
-        if (e.target !== checkbox && !e.target.classList.contains('remove-btn')) toggle();
-      });
-    });
-
-    container.querySelectorAll('.remove-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        customItems = customItems.filter(i => i.id !== btn.dataset.customId);
-        save(LS.custom, customItems);
-        renderShopping();
-      });
-    });
+    byId = Object.fromEntries(recipes.map(r => [r.id, r]));
+    state = read(STORE) || fromOldVersion();
+    state.meals = state.meals.filter(m => byId[m.id]);
+    save();
+    const books = [...new Set(recipes.map(r => r.source?.book).filter(Boolean))].sort();
+    $('book').innerHTML = '<option value="">All books</option>' + books.map(b => `<option>${esc(b)}</option>`).join('');
+    render();
   }
-
-  document.getElementById('add-item-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const input = document.getElementById('add-item-input');
-    const name = input.value.trim();
-    if (!name) return;
-    customItems.push({ id: Date.now().toString(), name, category: detectCategory(name) });
-    save(LS.custom, customItems);
-    input.value = '';
-    renderShopping();
-  });
-
-  document.getElementById('clear-checked-btn').addEventListener('click', () => {
-    // Permanently hide checked recipe ingredients until next plan generation
-    Object.keys(checkedItems).forEach(key => {
-      if (checkedItems[key] && !key.startsWith('custom__')) removedKeys.push(key);
-    });
-    // Delete checked custom items entirely
-    customItems = customItems.filter(i => !checkedItems[`custom__${i.id}`]);
-    checkedItems = {};
-    save(LS.removed, removedKeys);
-    save(LS.custom, customItems);
-    save(LS.checked, checkedItems);
-    renderShopping();
-  });
-
-  // --- Recipe detail modal ---
-  function openRecipeModal(id) {
-    const r = recipes.find(x => x.id === id);
-    if (!r) return;
-    document.getElementById('recipe-modal-title').textContent = r.name;
-    const src = r.source
-      ? `${r.source.book}${r.source.page ? `, p.${r.source.page}` : ''}`
-      : '';
-    document.getElementById('recipe-modal-source').textContent = src;
-    document.getElementById('recipe-modal-ingredients').innerHTML =
-      r.ingredients.map(i => `<li><span>${i.name}</span><span>${i.amount}</span></li>`).join('');
-    const instrEl = document.getElementById('recipe-modal-instructions');
-    if (r.instructions) {
-      instrEl.innerHTML = `<h4>Method</h4>${r.instructions}`;
-    } else {
-      instrEl.innerHTML = '';
-    }
-    document.getElementById('recipe-modal').classList.add('open');
-  }
-
-  document.getElementById('recipe-modal-close').addEventListener('click', () =>
-    document.getElementById('recipe-modal').classList.remove('open'));
-  document.getElementById('recipe-modal').addEventListener('click', e => {
-    if (e.target === e.currentTarget)
-      document.getElementById('recipe-modal').classList.remove('open');
-  });
-
-  // Boot
-  loadRecipes();
+  start();
 </script>
 </body>
 </html>

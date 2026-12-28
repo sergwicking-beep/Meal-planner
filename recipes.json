@@ -3,6 +3,7 @@
     "id": "11",
     "name": "Spicy Harissa Sprouts & Broccoli with Halloumi",
     "category": "Vegetarian",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 142 },
     "ingredients": [
@@ -22,6 +23,7 @@
     "id": "12",
     "name": "Groundnut Stew: Sweet Potato in Peanut & Tomato Sauce",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 100 },
     "ingredients": [
@@ -42,6 +44,7 @@
     "id": "13",
     "name": "Gado Gado: Indonesian Salad with Peanut-Coconut Dressing",
     "category": "Vegan",
+    "type": "salad",
     "servings": 2,
     "source": { "book": "The Green Roasting Tin", "page": 94 },
     "ingredients": [
@@ -63,6 +66,7 @@
     "id": "14",
     "name": "Aubergine & Peanut Stew",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 29 },
     "ingredients": [
@@ -87,6 +91,7 @@
     "id": "15",
     "name": "Muhammara Chickpea Stew",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 31 },
     "ingredients": [
@@ -107,6 +112,7 @@
     "id": "16",
     "name": "Green Pepper & Pistachio Risotto",
     "category": "Vegetarian",
+    "type": "bowl",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 35 },
     "ingredients": [
@@ -126,6 +132,7 @@
     "id": "17",
     "name": "Aubergine Curry with Basil & Tamarind",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 41 },
     "ingredients": [
@@ -147,6 +154,7 @@
     "id": "18",
     "name": "Crispy Tofu & Broccoli Pad Thai",
     "category": "Vegan",
+    "type": "pasta",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 90 },
     "ingredients": [
@@ -170,6 +178,7 @@
     "id": "19",
     "name": "Lime & Double Ginger Soba Noodles",
     "category": "Vegan",
+    "type": "pasta",
     "servings": 2,
     "source": { "book": "One Pot Planet", "page": 177 },
     "ingredients": [
@@ -191,6 +200,7 @@
     "id": "20",
     "name": "Flash-Fried Sticky Tofu",
     "category": "Vegan",
+    "type": "other",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 186 },
     "ingredients": [
@@ -212,6 +222,7 @@
     "id": "21",
     "name": "Greens & Caramelised Tofu with XO Sauce",
     "category": "Vegan",
+    "type": "other",
     "servings": 2,
     "source": { "book": "One Pot Planet", "page": 203 },
     "ingredients": [
@@ -235,6 +246,7 @@
     "id": "23",
     "name": "Roasted Tomato & Bay Orzo with Pesto, Courgette & Halloumi",
     "category": "Vegetarian",
+    "type": "pasta",
     "servings": 2,
     "source": { "book": "The Green Roasting Tin", "page": 28 },
     "notes": "Base recipe is All-in-one Roasted Tomato & Bay Orzo with Black Pepper. Pesto, courgette and halloumi are personal additions.",
@@ -255,6 +267,7 @@
     "id": "24",
     "name": "Smoked Tofu with Fennel, Pak Choi & Peanut Satay Dressing",
     "category": "Vegan",
+    "type": "traybake",
     "servings": 2,
     "source": { "book": "The Green Roasting Tin", "page": 42 },
     "ingredients": [
@@ -275,6 +288,7 @@
     "id": "25",
     "name": "Crispy Tamarind Sprouts with Peanuts",
     "category": "Vegan",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 44 },
     "ingredients": [
@@ -297,6 +311,7 @@
     "id": "26",
     "name": "Miso Aubergines with Tofu, Sesame & Chilli",
     "category": "Vegan",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 66 },
     "ingredients": [
@@ -317,6 +332,7 @@
     "id": "27",
     "name": "Roasted Cauliflower with Chickpeas, Spring Greens, Lemon & Tahini",
     "category": "Vegan",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 72 },
     "ingredients": [
@@ -340,6 +356,7 @@
     "id": "28",
     "name": "Three Bean Chilli with Avocado Salsa",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 84 },
     "ingredients": [
@@ -367,6 +384,7 @@
     "id": "29",
     "name": "Beetroot, Chickpea & Coconut Curry",
     "category": "Vegan",
+    "type": "curry",
     "servings": 2,
     "source": { "book": "The Green Roasting Tin", "page": 104 },
     "ingredients": [
@@ -389,6 +407,7 @@
     "id": "30",
     "name": "Caponata Style Aubergines with Olives, Capers & Tomatoes",
     "category": "Vegan",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 114 },
     "ingredients": [
@@ -409,6 +428,7 @@
     "id": "31",
     "name": "Storecupboard Pasta Bake: Crispy Red Pepper & Cannellini Beans with Blue Cheese",
     "category": "Vegetarian",
+    "type": "pasta",
     "servings": 3,
     "source": { "book": "The Green Roasting Tin", "page": 154 },
     "ingredients": [
@@ -431,6 +451,7 @@
     "id": "32",
     "name": "Mediterranean Courgettes Roasted with Olives, Feta & Tomatoes",
     "category": "Vegetarian",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 174 },
     "ingredients": [
@@ -446,6 +467,7 @@
     "id": "39",
     "name": "Roasted Aubergine with Peanuts, Chilli & Lime",
     "category": "Vegan",
+    "type": "traybake",
     "servings": 2,
     "source": { "book": "Unknown Roasting Tin", "page": null },
     "instructions": "1. Preheat the oven to 180°C fan/200°C/gas 6.\n\n2. Tip the aubergines, red pepper and corn into a tin large enough to hold them all in one layer and mix through the ginger, salt, sesame oil and black pepper. Transfer to the oven and roast for 45 minutes.\n\n3. Meanwhile, mix together all the ingredients for the dressing and set aside. You want a good spoonable consistency, something like double cream, so you may need to add a little more water to adjust the texture depending on your brand of peanut butter.\n\n4. Once the aubergines are cooked through, pour over the dressing, taste and adjust the salt as needed, scatter over the fresh coriander and serve hot with quick-cook rice or noodles.",
@@ -469,6 +491,7 @@
     "id": "40",
     "name": "Streetcorn Tacos",
     "category": "Vegetarian",
+    "type": "other",
     "servings": 4,
     "source": null,
     "ingredients": [
@@ -486,6 +509,7 @@
     "id": "35",
     "name": "Creamy Mac & Greens",
     "category": "Vegan",
+    "type": "pasta",
     "servings": 6,
     "source": { "book": "BOSH!", "page": 51 },
     "ingredients": [
@@ -509,6 +533,7 @@
     "id": "36",
     "name": "Bolognese",
     "category": "Vegan",
+    "type": "pasta",
     "servings": 5,
     "source": { "book": "BOSH!", "page": 86 },
     "ingredients": [
@@ -530,6 +555,7 @@
     "id": "37",
     "name": "Chilli",
     "category": "Vegan",
+    "type": "curry",
     "servings": 6,
     "source": { "book": "BOSH!", "page": 102 },
     "ingredients": [
@@ -558,6 +584,7 @@
     "id": "38",
     "name": "BOSHI Bowl",
     "category": "Vegan",
+    "type": "bowl",
     "servings": 2,
     "source": { "book": "BOSH!", "page": 156 },
     "ingredients": [
@@ -582,6 +609,7 @@
     "id": "33",
     "name": "Lasagne",
     "category": "Vegetarian",
+    "type": "pasta",
     "servings": 4,
     "source": null,
     "ingredients": [
@@ -600,6 +628,7 @@
     "id": "34",
     "name": "Fish and Chips",
     "category": "Seafood",
+    "type": "other",
     "servings": 2,
     "source": null,
     "ingredients": [
@@ -612,6 +641,7 @@
     "id": "22",
     "name": "Halloumi, Broccoli & Chickpea Bake",
     "category": "Vegetarian",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "One Pot Planet", "page": 271 },
     "ingredients": [
@@ -633,6 +663,7 @@
     "id": "41",
     "name": "Southwest BOSH! Bowl",
     "category": "Vegan",
+    "type": "bowl",
     "servings": 2,
     "source": { "book": "BOSH!", "page": 159 },
     "ingredients": [
@@ -658,6 +689,7 @@
     "id": "42",
     "name": "Quick & Healthy Pizza",
     "category": "Vegetarian",
+    "type": "other",
     "servings": 2,
     "source": null,
     "ingredients": [
@@ -680,6 +712,7 @@
     "id": "43",
     "name": "Caramelised Courgette Pasta with Butter & Basil",
     "category": "Vegetarian",
+    "type": "pasta",
     "servings": 2,
     "source": null,
     "notes": "Courgettes slow-cooked in butter until deeply golden and jammy, tossed with pasta, parmesan, and torn basil. Real caramelisation takes 15-20 min of slow, undisturbed cooking — don't rush it or crowd the pan, or the courgettes will steam instead of browning.",
@@ -701,6 +734,7 @@
     "id": "44",
     "name": "Herby Roasted Peppers Stuffed with Artichokes, Olives & Feta",
     "category": "Vegetarian",
+    "type": "traybake",
     "servings": 4,
     "source": { "book": "The Green Roasting Tin", "page": 186 },
     "notes": "The book's title mentions olives, but the printed ingredients list doesn't include any — likely an inconsistency in the original recipe. Add pitted olives to the stuffing mixture if you'd like to match the title.",
@@ -723,6 +757,7 @@
     "id": "45",
     "name": "Teriyaki Aubergine Rice Bowl",
     "category": "Vegan",
+    "type": "bowl",
     "servings": 2,
     "source": null,
     "notes": "Sticky glazed aubergine over rice with quick-pickled ginger and cabbage — festival food vibes at home. If you can't get pickled ginger, quickly pickle your own: thin-sliced ginger, rice vinegar and a pinch of sugar and salt, left for 20 minutes. Salting and draining the aubergine for 20 minutes before frying helps it crisp up rather than soak up too much oil, if you have the time.",
@@ -751,6 +786,7 @@
     "id": "46",
     "name": "Simple Green Thai Curry",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": null,
     "notes": "A from-scratch green curry with a quick blender paste — no shop-bought paste needed. Soy sauce stands in for fish sauce to keep it veggie. Use ginger instead of galangal to keep the shopping simple; if you can find galangal, swap it in. Heat comes from the green chillies, so add more or fewer to taste. Any leftover paste keeps in the fridge for a week or freezes well.",
@@ -780,6 +816,7 @@
     "id": "47",
     "name": "Baked Potatoes with Baked Beans & Rocket",
     "category": "Vegan",
+    "type": "other",
     "servings": 2,
     "source": null,
     "ingredients": [
@@ -795,6 +832,7 @@
     "id": "48",
     "name": "Sticky Orange Tofu Poke Bowl",
     "category": "Vegan",
+    "type": "bowl",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 97 },
     "notes": "Swap in any fresh, seasonal raw veg you like. For a shortcut, use 2 x 250g pouches of cooked sushi rice.",
@@ -823,6 +861,7 @@
     "id": "49",
     "name": "Cauliflower Tagine with Harissa Apricots",
     "category": "Vegan",
+    "type": "curry",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 112 },
     "notes": "Only the salted skin of preserved lemons is used, not the flesh or juice — it has a distinctive bitter, sour and salty taste that's worth seeking out.",
@@ -851,6 +890,7 @@
     "id": "50",
     "name": "Spring Veg Gyoza Salad",
     "category": "Vegetarian",
+    "type": "salad",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 91 },
     "notes": "Peas work in place of the broad beans, and French beans in place of the asparagus. Watercress or mixed salad leaves can replace the pak choi — ideally something with a mustardy kick.",
@@ -876,6 +916,7 @@
     "id": "51",
     "name": "Mexican Squash & Bean Salad",
     "category": "Vegetarian",
+    "type": "salad",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 92 },
     "notes": "Also makes a great burrito or fajita filling with some cheese and rice.",
@@ -902,6 +943,7 @@
     "id": "52",
     "name": "Brothy Rice Bowl with Tofu",
     "category": "Vegetarian",
+    "type": "bowl",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 72 },
     "notes": "Veggie version of the book's chicken recipe, using its suggested tofu swap. Use oil instead of ghee to make it vegan. Any quick-cooking, thinly sliced veg works too: asparagus, courgette ribbons, spring greens, carrots, purple sprouting broccoli or green beans.",
@@ -927,6 +969,7 @@
     "id": "53",
     "name": "Stracci Veggie Lasagne",
     "category": "Vegetarian",
+    "type": "pasta",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 68 },
     "notes": "A no-layering lasagne with no béchamel to make — stracci are just raggedy torn pieces of pasta. Pasta shapes work too, for something more like a pasta bake. Add a handful of sliced mushrooms to the veg if you like, or use any tinned beans in place of borlotti.",
@@ -951,6 +994,7 @@
     "id": "54",
     "name": "Five-a-Day Fried Rice with Tofu",
     "category": "Vegan",
+    "type": "bowl",
     "servings": 4,
     "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 66 },
     "notes": "Tofu added for extra protein, as the book suggests. Chop the veg finely so it cooks fast. The rice can be cooked up to a day ahead and kept in the fridge, or use ready-cooked rice to save time.",
