@@ -928,7 +928,7 @@
     "name": "Stracci Veggie Lasagne",
     "category": "Vegetarian",
     "servings": 4,
-    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": null },
+    "source": { "book": "The Riverford Cookbook: Easy Evenings", "page": 68 },
     "notes": "A no-layering lasagne with no béchamel to make — stracci are just raggedy torn pieces of pasta. Pasta shapes work too, for something more like a pasta bake. Add a handful of sliced mushrooms to the veg if you like, or use any tinned beans in place of borlotti.",
     "ingredients": [
       { "name": "carrots", "amount": "2, diced", "category": "Veg" },
